@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2026/03/15 17:20:11.000.102,=C:\Users\Pedro Henrique\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/15 17:20:39.000.717,C:\Users\Pedro Henrique\Documents\Embarcadero\Studio\Projects\Unit1.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\uPrincipal.pas</Transaction>
+    <Transaction>2026/03/15 17:20:39.000.717,C:\Users\Pedro Henrique\Documents\Embarcadero\Studio\Projects\Unit1.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\uPrincipal.dfm</Transaction>
+    <Transaction>2026/03/15 17:20:49.000.574,C:\Users\Pedro Henrique\Documents\Embarcadero\Studio\Projects\Project2.dproj=C:\Users\Pedro Henrique\Desktop\PROJETO\Vendas.dproj</Transaction>
+    <Transaction>2026/03/15 17:24:43.000.989,=C:\Users\Pedro Henrique\Desktop\PROJETO\Unit2.pas</Transaction>
+    <Transaction>2026/03/15 17:24:58.000.094,C:\Users\Pedro Henrique\Desktop\PROJETO\Unit2.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.pas</Transaction>
+    <Transaction>2026/03/15 17:24:58.000.094,C:\Users\Pedro Henrique\Desktop\PROJETO\Unit2.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.dfm</Transaction>
+    <Transaction>2026/03/15 17:27:53.000.297,C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\uProdutos.dfm</Transaction>
+    <Transaction>2026/03/15 17:27:53.000.297,C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\uProdutos.pas</Transaction>
+    <Transaction>2026/03/15 17:28:53.000.487,C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\uProdutos.dfm</Transaction>
+    <Transaction>2026/03/15 17:28:53.000.469,C:\Users\Pedro Henrique\Desktop\PROJETO\uProdutos.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.dfm</Transaction>
+    <Transaction>2026/03/15 17:28:53.000.487,C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\uProdutos.pas</Transaction>
+    <Transaction>2026/03/15 17:28:53.000.469,C:\Users\Pedro Henrique\Desktop\PROJETO\uProdutos.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.pas</Transaction>
+    <Transaction>2026/03/15 17:29:08.000.628,C:\Users\Pedro Henrique\Desktop\PROJETO\uProdutos.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.dfm</Transaction>
+    <Transaction>2026/03/15 17:29:08.000.641,C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\uProdutos.pas</Transaction>
+    <Transaction>2026/03/15 17:29:08.000.628,C:\Users\Pedro Henrique\Desktop\PROJETO\uProdutos.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.pas</Transaction>
+    <Transaction>2026/03/15 17:29:08.000.641,C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\uProdutos.dfm</Transaction>
+    <Transaction>2026/03/15 17:29:20.000.147,C:\Users\Pedro Henrique\Desktop\PROJETO\uProdutos.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.pas</Transaction>
+    <Transaction>2026/03/15 17:29:20.000.147,C:\Users\Pedro Henrique\Desktop\PROJETO\uProdutos.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.dfm</Transaction>
+    <Transaction>2026/03/15 17:32:52.000.066,=C:\Users\Pedro Henrique\Desktop\PROJETO\Unit3.pas</Transaction>
+    <Transaction>2026/03/15 17:33:30.000.399,=C:\Users\Pedro Henrique\Desktop\PROJETO\Unit1.pas</Transaction>
+    <Transaction>2026/03/15 17:33:50.000.084,C:\Users\Pedro Henrique\Desktop\PROJETO\Unit1.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\CONEXAO.pas</Transaction>
+    <Transaction>2026/03/15 17:33:50.000.084,C:\Users\Pedro Henrique\Desktop\PROJETO\Unit1.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\CONEXAO.dfm</Transaction>
+    <Transaction>2026/03/15 18:29:40.000.386,C:\Users\Pedro Henrique\Desktop\PROJETO\uPRODUTOS.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.pas</Transaction>
+    <Transaction>2026/03/15 18:29:40.000.386,C:\Users\Pedro Henrique\Desktop\PROJETO\uPRODUTOS.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.dfm</Transaction>
+    <Transaction>2026/03/15 18:32:50.000.064,C:\Users\Pedro Henrique\Desktop\PROJETO\uPRODUTOS.pas=</Transaction>
+    <Transaction>2026/03/15 18:33:36.000.040,=C:\Users\Pedro Henrique\Desktop\PROJETO\uCLIENTES.pas</Transaction>
+    <Transaction>2026/03/15 18:36:38.000.311,=C:\Users\Pedro Henrique\Desktop\PROJETO\Unit3.pas</Transaction>
+    <Transaction>2026/03/15 18:36:44.000.493,C:\Users\Pedro Henrique\Desktop\PROJETO\uPRODUTOS.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\Unit3.pas</Transaction>
+    <Transaction>2026/03/15 18:36:44.000.493,C:\Users\Pedro Henrique\Desktop\PROJETO\uPRODUTOS.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\Unit3.dfm</Transaction>
+    <Transaction>2026/03/15 18:53:52.000.364,=C:\Users\Pedro Henrique\Desktop\PROJETO\Unit4.pas</Transaction>
+    <Transaction>2026/03/15 18:54:05.000.010,C:\Users\Pedro Henrique\Desktop\PROJETO\Unit4.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\CadastroClientes.pas</Transaction>
+    <Transaction>2026/03/15 18:54:05.000.010,C:\Users\Pedro Henrique\Desktop\PROJETO\Unit4.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\CadastroClientes.dfm</Transaction>
+    <Transaction>2026/03/15 20:03:04.000.995,=C:\Users\Pedro Henrique\Desktop\PROJETO\Unit5.pas</Transaction>
+    <Transaction>2026/03/15 20:03:15.000.944,C:\Users\Pedro Henrique\Desktop\PROJETO\uCadastroProdutos.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\Unit5.pas</Transaction>
+    <Transaction>2026/03/15 20:03:15.000.944,C:\Users\Pedro Henrique\Desktop\PROJETO\uCadastroProdutos.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\Unit5.dfm</Transaction>
+    <Transaction>2026/03/15 21:26:14.000.835,=C:\Users\Pedro Henrique\Desktop\PROJETO\Unit5.pas</Transaction>
+    <Transaction>2026/03/15 21:26:30.000.971,C:\Users\Pedro Henrique\Desktop\PROJETO\Unit5.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\uPEDIDOS.dfm</Transaction>
+    <Transaction>2026/03/15 21:26:30.000.971,C:\Users\Pedro Henrique\Desktop\PROJETO\Unit5.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\uPEDIDOS.pas</Transaction>
+    <Transaction>2026/03/15 21:35:41.000.233,=C:\Users\Pedro Henrique\Desktop\PROJETO\Unit5.pas</Transaction>
+    <Transaction>2026/03/15 21:35:54.000.766,C:\Users\Pedro Henrique\Desktop\PROJETO\Unit5.dfm=C:\Users\Pedro Henrique\Desktop\PROJETO\uPEDIDOS_ITENS.dfm</Transaction>
+    <Transaction>2026/03/15 21:35:54.000.766,C:\Users\Pedro Henrique\Desktop\PROJETO\Unit5.pas=C:\Users\Pedro Henrique\Desktop\PROJETO\uPEDIDOS_ITENS.pas</Transaction>
+  </Transactions>
+	<ProjectSortOrder AutoSort="0" SortType="0">
+    <File Path="uPrincipal.pas"/>
+    <File Path="uPrincipal.dfm"/>
+    <File Path="uCLIENTES.pas"/>
+    <File Path="uCLIENTES.dfm"/>
+    <File Path="CONEXAO.pas"/>
+    <File Path="CONEXAO.dfm"/>
+    <File Path="uPRODUTOS.pas"/>
+    <File Path="uPRODUTOS.dfm"/>
+    <File Path="CadastroClientes.pas"/>
+    <File Path="CadastroClientes.dfm"/>
+    <File Path="uCadastroProdutos.pas"/>
+    <File Path="uCadastroProdutos.dfm"/>
+    <File Path="uPEDIDOS.pas"/>
+    <File Path="uPEDIDOS.dfm"/>
+    <File Path="uPEDIDOS_ITENS.pas"/>
+    <File Path="uPEDIDOS_ITENS.dfm"/>
+  </ProjectSortOrder>
+</BorlandProject>
