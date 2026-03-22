@@ -115,6 +115,15 @@ object DM: TDM
       Origin = 'COD_CLI'
       Required = True
     end
+    object tblPedidosNOME_CLIENTE: TStringField
+      FieldKind = fkLookup
+      FieldName = 'NOME_CLIENTE'
+      LookupDataSet = QryPedidos
+      LookupKeyFields = 'NOME'
+      LookupResultField = 'NOME'
+      KeyFields = 'COD_CLI'
+      Lookup = True
+    end
     object tblPedidosDATA: TSQLTimeStampField
       FieldName = 'DATA'
       Origin = 'DATA'
@@ -164,8 +173,18 @@ object DM: TDM
       FieldName = 'SUBTOTAL'
       Origin = 'SUBTOTAL'
     end
+    object tblPedidosItensNOME: TStringField
+      FieldKind = fkLookup
+      FieldName = 'NOME'
+      LookupDataSet = tblPedidos
+      LookupKeyFields = 'COD_CLI'
+      LookupResultField = 'COD_CLI'
+      KeyFields = 'COD_PED'
+      Lookup = True
+    end
   end
   object QryPedidos: TFDQuery
+    Active = True
     IndexFieldNames = 'COD_CLI'
     Connection = FDConnection1
     SQL.Strings = (
@@ -197,6 +216,7 @@ object DM: TDM
       FieldName = 'DATA'
       Origin = 'DATA'
       Required = True
+      EditMask = '!99/99/00;1;_'
     end
     object QryPedidosNOME: TWideStringField
       AutoGenerateValue = arDefault
@@ -223,10 +243,10 @@ object DM: TDM
     object QryPedidosTOTAL: TIntegerField
       FieldName = 'TOTAL'
       Origin = 'TOTAL'
+      DisplayFormat = ',0.00'
     end
   end
   object QryPedidos_itens: TFDQuery
-    Active = True
     IndexFieldNames = 'COD_PROD'
     Connection = FDConnection1
     SQL.Strings = (
@@ -241,9 +261,14 @@ object DM: TDM
       'FROM PEDIDOS_ITENS ITEM'
       'INNER JOIN PEDIDOS PED ON ITEM.COD_PED = PED.CODIGO'
       'LEFT JOIN PRODUTOS PROD ON ITEM.COD_PROD = PROD.CODIGO '
-      '')
+      'WHERE CODIGO = :CODIGO')
     Left = 340
     Top = 280
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        ParamType = ptInput
+      end>
     object QryPedidos_itensDATA: TSQLTimeStampField
       FieldName = 'DATA'
       Origin = 'DATA'
@@ -271,15 +296,27 @@ object DM: TDM
       FieldName = 'QTDE'
       Origin = 'QTDE'
       Required = True
+      DisplayFormat = ',0.00'
     end
     object QryPedidos_itensPRECO_UNIT: TSingleField
       FieldName = 'PRECO_UNIT'
       Origin = 'PRECO_UNIT'
       Required = True
+      DisplayFormat = ',0.00'
     end
     object QryPedidos_itensSUBTOTAL: TIntegerField
       FieldName = 'SUBTOTAL'
       Origin = 'SUBTOTAL'
+      DisplayFormat = ',0.00'
     end
+  end
+  object tblClientes: TFDTable
+    Active = True
+    IndexFieldNames = 'CODIGO'
+    Connection = FDConnection1
+    ResourceOptions.AssignedValues = [rvEscapeExpand]
+    TableName = 'CLIENTES'
+    Left = 232
+    Top = 40
   end
 end

@@ -55,22 +55,33 @@ end;
 procedure TPedidos.BitBtn3Click(Sender: TObject);
 begin
   Pedidos_itens := TPedidos_itens.Create(self);
+  try
   Pedidos_itens.DataSource1.DataSet.Insert;
   Pedidos_itens.DSItens.DataSet.Insert;
   Pedidos_itens.ShowModal;
+  finally
+    Pedidos_itens.free;
+  end;
 end;
 
 procedure TPedidos.BitBtn4Click(Sender: TObject);
 begin
-  Pedidos_itens := TPedidos_itens.Create(nil);
+  Pedidos_itens := TPedidos_itens.Create(self);
+  try
   Pedidos_itens.DataSource1.DataSet.Edit;
   Pedidos_itens.DSItens.DataSet.Edit;
   Pedidos_itens.ShowModal;
+  finally
+    Pedidos_itens.Free;
+  end;
 end;
 
 procedure TPedidos.BitBtn5Click(Sender: TObject);
 begin
-  DSPedidos.DataSet.Delete;
+  DM.QryPedidos.SQL.Text := 'DELETE FROM PEDIDOS WHERE CODIGO = :CODIGO';
+  DM.QryPedidos.ParamByName('CODIGO').AsInteger :=
+  DSPedidos.DataSet.FieldByName('CODIGO').AsInteger;
+  DM.QryPedidos.ExecSQL();
   ShowMessage('Pedido excluído');
 end;
 

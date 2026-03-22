@@ -10,6 +10,7 @@ object Pedidos_itens: TPedidos_itens
   Font.Height = -12
   Font.Name = 'Segoe UI'
   Font.Style = []
+  Position = poDesktopCenter
   OnShow = FormShow
   TextHeight = 15
   object Label1: TLabel
@@ -140,6 +141,7 @@ object Pedidos_itens: TPedidos_itens
     Top = 247
     Width = 81
     Height = 23
+    DataSource = Pedidos.DSPedidos
     TabOrder = 5
   end
   object DBEdit6: TDBEdit
@@ -147,6 +149,7 @@ object Pedidos_itens: TPedidos_itens
     Top = 21
     Width = 96
     Height = 23
+    DataSource = Pedidos.DSPedidos
     TabOrder = 6
   end
   object Panel1: TPanel
@@ -180,6 +183,25 @@ object Pedidos_itens: TPedidos_itens
       OnClick = BitBtn2Click
       ExplicitLeft = 529
     end
+    object BitBtn3: TBitBtn
+      Left = 456
+      Top = 0
+      Width = 75
+      Height = 50
+      Align = alRight
+      Caption = 'Excluir'
+      TabOrder = 2
+      OnClick = BitBtn3Click
+      ExplicitLeft = 454
+    end
+  end
+  object DBNavigator1: TDBNavigator
+    Left = 48
+    Top = 288
+    Width = 240
+    Height = 25
+    DataSource = DSItens
+    TabOrder = 8
   end
   object DataSource1: TDataSource
     DataSet = FDTable1
@@ -188,8 +210,8 @@ object Pedidos_itens: TPedidos_itens
   end
   object DSItens: TDataSource
     DataSet = FDTable1
-    Left = 296
-    Top = 255
+    Left = 120
+    Top = 223
   end
   object FDTable1: TFDTable
     Active = True
@@ -199,8 +221,8 @@ object Pedidos_itens: TPedidos_itens
     Connection = DM.FDConnection1
     ResourceOptions.AssignedValues = [rvEscapeExpand]
     TableName = 'PEDIDOS_ITENS'
-    Left = 184
-    Top = 256
+    Left = 72
+    Top = 216
     object FDTable1COD_PED: TIntegerField
       FieldName = 'COD_PED'
       Origin = 'COD_PED'
@@ -225,10 +247,12 @@ object Pedidos_itens: TPedidos_itens
       FieldName = 'PRECO_UNIT'
       Origin = 'PRECO_UNIT'
       Required = True
+      DisplayFormat = ',0.00'
     end
     object FDTable1SUBTOTAL: TIntegerField
       FieldName = 'SUBTOTAL'
       Origin = 'SUBTOTAL'
+      DisplayFormat = ',0.00'
     end
   end
   object FDTable2: TFDTable
@@ -259,6 +283,7 @@ object Pedidos_itens: TPedidos_itens
     object FDTable2TOTAL: TIntegerField
       FieldName = 'TOTAL'
       Origin = 'TOTAL'
+      DisplayFormat = ',0.00'
     end
   end
 end

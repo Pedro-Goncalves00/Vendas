@@ -8,7 +8,7 @@ uses
   Vcl.StdCtrls, Vcl.Mask, Vcl.ExtCtrls, Vcl.DBCtrls, Vcl.Buttons,
   FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
   FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
-  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client;
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client, CONEXAO, uPEDIDOS;
 
 type
   TPedidos_itens = class(TForm)
@@ -42,9 +42,12 @@ type
     FDTable1QTDE: TIntegerField;
     FDTable1PRECO_UNIT: TSingleField;
     FDTable1SUBTOTAL: TIntegerField;
+    DBNavigator1: TDBNavigator;
+    BitBtn3: TBitBtn;
     procedure FormShow(Sender: TObject);
     procedure BitBtn1Click(Sender: TObject);
     procedure BitBtn2Click(Sender: TObject);
+    procedure BitBtn3Click(Sender: TObject);
   private
     { Private declarations }
   public
@@ -58,7 +61,6 @@ implementation
 
 {$R *.dfm}
 
-uses CONEXAO, uPEDIDOS;
 
 procedure TPedidos_itens.BitBtn1Click(Sender: TObject);
 begin
@@ -71,10 +73,25 @@ begin
   Pedidos_itens.close;
 end;
 
+procedure TPedidos_itens.BitBtn3Click(Sender: TObject);
+begin
+  DM.QryPedidos_itens.SQL.Text := 'DELETE FROM PEDIDOS_ITENS WHERE CODIGO = :CODIGO';
+  DM.QryPedidos_itens.ParamByName('CODIGO').AsInteger :=
+  DSItens.DataSet.FieldByName('CODIGO').AsInteger;
+  DM.QryPedidos_itens.ExecSQL();
+
+  ShowMessage('foi');
+  //DSItens.DataSet.Delete;
+end;
+
 procedure TPedidos_itens.FormShow(Sender: TObject);
 begin
-  if not (DataSource1.DataSet.State in [dsInsert, dsEdit]) then
+  if not (DataSource1.DataSet.State in
+  [dsInsert, dsEdit]) then
     DataSource1.DataSet.Insert;
+    DBEdit1.SetFocus;
+  if not (DSItens.DataSet.State in [dsInsert, dsEdit]) then
+    DSItens.DataSet.Insert;
 end;
 
 end.

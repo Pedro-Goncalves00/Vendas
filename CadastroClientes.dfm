@@ -90,7 +90,7 @@ object Form4: TForm4
       ModalResult = 3
       TabOrder = 1
       OnClick = BitBtn2Click
-      ExplicitLeft = 256
+      ExplicitLeft = 253
     end
   end
   object DBEdit1: TDBEdit

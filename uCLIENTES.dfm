@@ -59,6 +59,37 @@ object Form2: TForm2
     TitleFont.Height = -12
     TitleFont.Name = 'Segoe UI'
     TitleFont.Style = []
+    Columns = <
+      item
+        Expanded = False
+        FieldName = 'CODIGO'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'NOME'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'CNPJ_CPF'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'EMAIL'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'CIDADE'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'UF'
+        Visible = True
+      end>
   end
   object Panel2: TPanel
     Left = 0
@@ -103,7 +134,7 @@ object Form2: TForm2
     end
   end
   object DSClientes: TDataSource
-    DataSet = DM.QryClientes
+    DataSet = DM.tblClientes
     Left = 416
     Top = 200
   end

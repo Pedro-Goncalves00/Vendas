@@ -53,6 +53,9 @@ type
     tblPedidosItensPRECO_UNIT: TSingleField;
     tblPedidosItensSUBTOTAL: TIntegerField;
     tblPedidosItensCOD_PED: TIntegerField;
+    tblClientes: TFDTable;
+    tblPedidosNOME_CLIENTE: TStringField;
+    tblPedidosItensNOME: TStringField;
   private
     { Private declarations }
   public

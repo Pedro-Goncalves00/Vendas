@@ -21,7 +21,6 @@ object Pedidos: TPedidos
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 0
-    ExplicitWidth = 703
     object Edit1: TEdit
       Left = 24
       Top = 18
@@ -54,8 +53,6 @@ object Pedidos: TPedidos
     Height = 60
     Align = alBottom
     TabOrder = 1
-    ExplicitTop = 368
-    ExplicitWidth = 703
     object BitBtn3: TBitBtn
       Left = 1
       Top = 1
@@ -85,7 +82,6 @@ object Pedidos: TPedidos
       Caption = 'Excluir'
       TabOrder = 2
       OnClick = BitBtn5Click
-      ExplicitLeft = 627
     end
   end
   object DBGrid1: TDBGrid
@@ -110,23 +106,17 @@ object Pedidos: TPedidos
       end
       item
         Expanded = False
+        FieldName = 'COD_CLI'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'NOME_CLIENTE'
+        Visible = True
+      end
+      item
+        Expanded = False
         FieldName = 'DATA'
-        Width = 100
-        Visible = True
-      end
-      item
-        Expanded = False
-        FieldName = 'NOME'
-        Visible = True
-      end
-      item
-        Expanded = False
-        FieldName = 'CIDADE'
-        Visible = True
-      end
-      item
-        Expanded = False
-        FieldName = 'UF'
         Visible = True
       end
       item
@@ -136,7 +126,7 @@ object Pedidos: TPedidos
       end>
   end
   object DSPedidos: TDataSource
-    DataSet = DM.QryPedidos
+    DataSet = DM.tblPedidos
     Left = 496
     Top = 232
   end
@@ -167,6 +157,7 @@ object Pedidos: TPedidos
     object FDTable1TOTAL: TIntegerField
       FieldName = 'TOTAL'
       Origin = 'TOTAL'
+      DisplayFormat = ',0.00'
     end
   end
 end
