@@ -64,7 +64,7 @@ object Pedidos_itens: TPedidos_itens
   object DBGrid2: TDBGrid
     Left = 8
     Top = 105
-    Width = 441
+    Width = 500
     Height = 120
     DataSource = DSItens
     TabOrder = 0
@@ -87,12 +87,6 @@ object Pedidos_itens: TPedidos_itens
       item
         Expanded = False
         FieldName = 'COD_PROD'
-        Visible = True
-      end
-      item
-        Expanded = False
-        FieldName = 'DESCRICAO'
-        Width = 1000
         Visible = True
       end
       item
@@ -156,7 +150,6 @@ object Pedidos_itens: TPedidos_itens
     Height = 23
     DataField = 'DATA'
     DataSource = DataSource1
-    MaxLength = 10
     TabOrder = 6
   end
   object Panel1: TPanel
@@ -211,12 +204,12 @@ object Pedidos_itens: TPedidos_itens
     TabOrder = 8
   end
   object DataSource1: TDataSource
-    DataSet = DM.QryPedidos
+    DataSet = DM.tblPedidos
     Left = 512
     Top = 127
   end
   object DSItens: TDataSource
-    DataSet = DM.QryPedidos_itens
+    DataSet = FDTable1
     Left = 120
     Top = 223
   end
@@ -224,7 +217,7 @@ object Pedidos_itens: TPedidos_itens
     Active = True
     IndexFieldNames = 'COD_PED'
     MasterSource = Pedidos.DSPedidos
-    MasterFields = 'CODIGO;COD_CLI'
+    MasterFields = 'CODIGO'
     Connection = DM.FDConnection1
     ResourceOptions.AssignedValues = [rvEscapeExpand]
     TableName = 'PEDIDOS_ITENS'
@@ -262,7 +255,7 @@ object Pedidos_itens: TPedidos_itens
   end
   object FDTable2: TFDTable
     Active = True
-    IndexFieldNames = 'CODIGO'
+    IndexFieldNames = 'CODIGO;COD_CLI'
     MasterSource = DSItens
     MasterFields = 'COD_PED'
     Connection = DM.FDConnection1

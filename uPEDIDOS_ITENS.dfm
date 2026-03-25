@@ -150,7 +150,6 @@ object Pedidos_itens: TPedidos_itens
     Height = 23
     DataField = 'DATA'
     DataSource = DataSource1
-    MaxLength = 10
     TabOrder = 6
   end
   object Panel1: TPanel
@@ -256,7 +255,7 @@ object Pedidos_itens: TPedidos_itens
   end
   object FDTable2: TFDTable
     Active = True
-    IndexFieldNames = 'CODIGO'
+    IndexFieldNames = 'CODIGO;COD_CLI'
     MasterSource = DSItens
     MasterFields = 'COD_PED'
     Connection = DM.FDConnection1

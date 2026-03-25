@@ -64,7 +64,7 @@ object Pedidos_itens: TPedidos_itens
   object DBGrid2: TDBGrid
     Left = 8
     Top = 105
-    Width = 441
+    Width = 500
     Height = 120
     DataSource = DSItens
     TabOrder = 0
@@ -150,7 +150,6 @@ object Pedidos_itens: TPedidos_itens
     Height = 23
     DataField = 'DATA'
     DataSource = DataSource1
-    MaxLength = 10
     TabOrder = 6
   end
   object Panel1: TPanel
@@ -205,7 +204,7 @@ object Pedidos_itens: TPedidos_itens
     TabOrder = 8
   end
   object DataSource1: TDataSource
-    DataSet = DM.QryPedidos
+    DataSet = DM.tblPedidos
     Left = 512
     Top = 127
   end

@@ -80,7 +80,6 @@ begin
   DSItens.DataSet.FieldByName('CODIGO').AsInteger;
   DM.QryPedidos_itens.ExecSQL();
 
-  ShowMessage('foi');
 end;
 
 procedure TPedidos_itens.FormShow(Sender: TObject);
