@@ -26,7 +26,7 @@ type
     Label5: TLabel;
     DBEdit5: TDBEdit;
     Label6: TLabel;
-    DBEdit6: TDBEdit;
+    edtData: TDBEdit;
     Panel1: TPanel;
     BitBtn1: TBitBtn;
     BitBtn2: TBitBtn;
@@ -36,14 +36,14 @@ type
     FDTable2COD_CLI: TIntegerField;
     FDTable2DATA: TSQLTimeStampField;
     FDTable2TOTAL: TIntegerField;
+    DBNavigator1: TDBNavigator;
+    BitBtn3: TBitBtn;
     FDTable1COD_PED: TIntegerField;
     FDTable1CODIGO: TIntegerField;
     FDTable1COD_PROD: TIntegerField;
     FDTable1QTDE: TIntegerField;
     FDTable1PRECO_UNIT: TSingleField;
     FDTable1SUBTOTAL: TIntegerField;
-    DBNavigator1: TDBNavigator;
-    BitBtn3: TBitBtn;
     procedure FormShow(Sender: TObject);
     procedure BitBtn1Click(Sender: TObject);
     procedure BitBtn2Click(Sender: TObject);
@@ -81,17 +81,16 @@ begin
   DM.QryPedidos_itens.ExecSQL();
 
   ShowMessage('foi');
-  //DSItens.DataSet.Delete;
 end;
 
 procedure TPedidos_itens.FormShow(Sender: TObject);
 begin
+  edtData.Text := DateToStr(Now);
   if not (DataSource1.DataSet.State in
   [dsInsert, dsEdit]) then
     DataSource1.DataSet.Insert;
     DBEdit1.SetFocus;
-  if not (DSItens.DataSet.State in [dsInsert, dsEdit]) then
-    DSItens.DataSet.Insert;
+
 end;
 
 end.

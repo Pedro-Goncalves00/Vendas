@@ -59,14 +59,14 @@ object Pedidos_itens: TPedidos_itens
     Width = 29
     Height = 15
     Caption = 'DATA'
-    FocusControl = DBEdit6
+    FocusControl = edtData
   end
   object DBGrid2: TDBGrid
     Left = 8
     Top = 105
-    Width = 441
+    Width = 500
     Height = 120
-    DataSource = DataSource1
+    DataSource = DSItens
     TabOrder = 0
     TitleFont.Charset = DEFAULT_CHARSET
     TitleFont.Color = clWindowText
@@ -77,7 +77,6 @@ object Pedidos_itens: TPedidos_itens
       item
         Expanded = False
         FieldName = 'COD_PED'
-        ReadOnly = True
         Visible = True
       end
       item
@@ -144,12 +143,14 @@ object Pedidos_itens: TPedidos_itens
     DataSource = Pedidos.DSPedidos
     TabOrder = 5
   end
-  object DBEdit6: TDBEdit
+  object edtData: TDBEdit
     Left = 8
     Top = 21
-    Width = 96
+    Width = 94
     Height = 23
-    DataSource = Pedidos.DSPedidos
+    DataField = 'DATA'
+    DataSource = DataSource1
+    MaxLength = 10
     TabOrder = 6
   end
   object Panel1: TPanel
@@ -204,7 +205,7 @@ object Pedidos_itens: TPedidos_itens
     TabOrder = 8
   end
   object DataSource1: TDataSource
-    DataSet = FDTable1
+    DataSet = DM.tblPedidos
     Left = 512
     Top = 127
   end
@@ -217,7 +218,7 @@ object Pedidos_itens: TPedidos_itens
     Active = True
     IndexFieldNames = 'COD_PED'
     MasterSource = Pedidos.DSPedidos
-    MasterFields = 'CODIGO'
+    MasterFields = 'CODIGO;COD_CLI'
     Connection = DM.FDConnection1
     ResourceOptions.AssignedValues = [rvEscapeExpand]
     TableName = 'PEDIDOS_ITENS'
@@ -229,9 +230,9 @@ object Pedidos_itens: TPedidos_itens
       Required = True
     end
     object FDTable1CODIGO: TIntegerField
-      AutoGenerateValue = arAutoInc
       FieldName = 'CODIGO'
       Origin = 'CODIGO'
+      Required = True
     end
     object FDTable1COD_PROD: TIntegerField
       FieldName = 'COD_PROD'
@@ -247,18 +248,16 @@ object Pedidos_itens: TPedidos_itens
       FieldName = 'PRECO_UNIT'
       Origin = 'PRECO_UNIT'
       Required = True
-      DisplayFormat = ',0.00'
     end
     object FDTable1SUBTOTAL: TIntegerField
       FieldName = 'SUBTOTAL'
       Origin = 'SUBTOTAL'
-      DisplayFormat = ',0.00'
     end
   end
   object FDTable2: TFDTable
     Active = True
-    IndexFieldNames = 'COD_CLI'
-    MasterSource = DataSource1
+    IndexFieldNames = 'CODIGO'
+    MasterSource = DSItens
     MasterFields = 'COD_PED'
     Connection = DM.FDConnection1
     ResourceOptions.AssignedValues = [rvEscapeExpand]
@@ -279,6 +278,7 @@ object Pedidos_itens: TPedidos_itens
       FieldName = 'DATA'
       Origin = 'DATA'
       Required = True
+      EditMask = '!99/99/0000;1;_'
     end
     object FDTable2TOTAL: TIntegerField
       FieldName = 'TOTAL'

@@ -96,14 +96,19 @@ object DM: TDM
     end
   end
   object tblPedidos: TFDTable
-    Active = True
     IndexFieldNames = 'CODIGO'
-    DetailFields = 'CODIGO'
+    DetailFields = 'CODIGO;COD_CLI'
     Connection = FDConnection1
     ResourceOptions.AssignedValues = [rvEscapeExpand]
     TableName = 'PEDIDOS'
     Left = 40
     Top = 128
+    object tblPedidosDATA: TSQLTimeStampField
+      FieldName = 'DATA'
+      Origin = 'DATA'
+      Required = True
+      EditMask = '!99/99/0000;1;_'
+    end
     object tblPedidosCODIGO: TIntegerField
       AutoGenerateValue = arAutoInc
       FieldName = 'CODIGO'
@@ -118,17 +123,11 @@ object DM: TDM
     object tblPedidosNOME_CLIENTE: TStringField
       FieldKind = fkLookup
       FieldName = 'NOME_CLIENTE'
-      LookupDataSet = QryPedidos
+      LookupDataSet = QryClientes
       LookupKeyFields = 'NOME'
       LookupResultField = 'NOME'
       KeyFields = 'COD_CLI'
       Lookup = True
-    end
-    object tblPedidosDATA: TSQLTimeStampField
-      FieldName = 'DATA'
-      Origin = 'DATA'
-      Required = True
-      EditMask = '!99/99/00;1;_'
     end
     object tblPedidosTOTAL: TIntegerField
       FieldName = 'TOTAL'
@@ -216,7 +215,7 @@ object DM: TDM
       FieldName = 'DATA'
       Origin = 'DATA'
       Required = True
-      EditMask = '!99/99/00;1;_'
+      EditMask = '!99/99/0000;1;_'
     end
     object QryPedidosNOME: TWideStringField
       AutoGenerateValue = arDefault
@@ -247,6 +246,7 @@ object DM: TDM
     end
   end
   object QryPedidos_itens: TFDQuery
+    Active = True
     IndexFieldNames = 'COD_PROD'
     Connection = FDConnection1
     SQL.Strings = (
@@ -267,20 +267,25 @@ object DM: TDM
     ParamData = <
       item
         Name = 'CODIGO'
+        DataType = ftInteger
         ParamType = ptInput
+        Value = Null
       end>
     object QryPedidos_itensDATA: TSQLTimeStampField
       FieldName = 'DATA'
       Origin = 'DATA'
       Required = True
-      EditMask = '!99/99/00;1;_'
+    end
+    object QryPedidos_itensCOD_PED: TIntegerField
+      FieldName = 'COD_PED'
+      Origin = 'COD_PED'
+      Required = True
     end
     object QryPedidos_itensCODIGO: TIntegerField
-      AutoGenerateValue = arAutoInc
       FieldName = 'CODIGO'
       Origin = 'CODIGO'
       ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      ReadOnly = True
+      Required = True
     end
     object QryPedidos_itensCOD_PROD: TIntegerField
       FieldName = 'COD_PROD'
@@ -296,18 +301,15 @@ object DM: TDM
       FieldName = 'QTDE'
       Origin = 'QTDE'
       Required = True
-      DisplayFormat = ',0.00'
     end
     object QryPedidos_itensPRECO_UNIT: TSingleField
       FieldName = 'PRECO_UNIT'
       Origin = 'PRECO_UNIT'
       Required = True
-      DisplayFormat = ',0.00'
     end
     object QryPedidos_itensSUBTOTAL: TIntegerField
       FieldName = 'SUBTOTAL'
       Origin = 'SUBTOTAL'
-      DisplayFormat = ',0.00'
     end
   end
   object tblClientes: TFDTable
