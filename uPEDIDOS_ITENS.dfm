@@ -150,6 +150,7 @@ object Pedidos_itens: TPedidos_itens
     Height = 23
     DataField = 'DATA'
     DataSource = DataSource1
+    MaxLength = 10
     TabOrder = 6
   end
   object Panel1: TPanel
@@ -220,9 +221,10 @@ object Pedidos_itens: TPedidos_itens
     MasterFields = 'CODIGO;COD_CLI'
     Connection = DM.FDConnection1
     ResourceOptions.AssignedValues = [rvEscapeExpand]
+    UpdateOptions.KeyFields = 'CODIGO'
     TableName = 'PEDIDOS_ITENS'
-    Left = 72
-    Top = 216
+    Left = 64
+    Top = 232
     object FDTable1COD_PED: TIntegerField
       FieldName = 'COD_PED'
       Origin = 'COD_PED'

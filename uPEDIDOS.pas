@@ -76,7 +76,7 @@ begin
   DM.QryPedidos.SQL.Text := 'DELETE FROM PEDIDOS WHERE CODIGO = :CODIGO';
   DM.QryPedidos.ParamByName('CODIGO').AsInteger :=
   DSPedidos.DataSet.FieldByName('CODIGO').AsInteger;
-  DM.QryPedidos.ExecSQL();
+  DM.QryPedidos.ExecSQL;
   ShowMessage('Pedido excluído');
 end;
 

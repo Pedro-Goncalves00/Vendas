@@ -35,7 +35,7 @@ object Form4: TForm4
     Width = 53
     Height = 15
     Caption = 'CNPJ_CPF'
-    FocusControl = DBEdit3
+    FocusControl = edtCPFCNPJ
   end
   object Label4: TLabel
     Left = 8
@@ -112,17 +112,18 @@ object Form4: TForm4
     DataField = 'NOME'
     DataSource = DataSource1
     TabOrder = 2
+    OnExit = DBEdit2Exit
   end
-  object DBEdit3: TDBEdit
+  object edtCPFCNPJ: TDBEdit
     Left = 8
     Top = 83
-    Width = 304
+    Width = 299
     Height = 23
     DataField = 'CNPJ_CPF'
     DataSource = DataSource1
     TabOrder = 3
-    OnEnter = DBEdit3Enter
-    OnExit = DBEdit3Exit
+    OnEnter = edtCPFCNPJEnter
+    OnExit = edtCPFCNPJExit
   end
   object DBEdit4: TDBEdit
     Left = 8

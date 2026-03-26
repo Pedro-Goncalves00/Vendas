@@ -45,7 +45,9 @@ object DM: TDM
     end
     object QryClientesCNPJ_CPF: TWideStringField
       FieldName = 'CNPJ_CPF'
+      KeyFields = 'CNPJ_CPF'
       Origin = 'CNPJ_CPF'
+      Size = 14
     end
     object QryClientesEMAIL: TWideStringField
       FieldName = 'EMAIL'
@@ -96,10 +98,12 @@ object DM: TDM
     end
   end
   object tblPedidos: TFDTable
+    Active = True
     IndexFieldNames = 'CODIGO'
     DetailFields = 'CODIGO;COD_CLI'
     Connection = FDConnection1
     ResourceOptions.AssignedValues = [rvEscapeExpand]
+    UpdateOptions.KeyFields = 'CODIGO'
     TableName = 'PEDIDOS'
     Left = 40
     Top = 128

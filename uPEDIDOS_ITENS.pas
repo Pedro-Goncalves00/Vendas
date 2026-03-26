@@ -75,10 +75,12 @@ end;
 
 procedure TPedidos_itens.BitBtn3Click(Sender: TObject);
 begin
-  DM.QryPedidos_itens.SQL.Text := 'DELETE FROM PEDIDOS_ITENS WHERE CODIGO = :CODIGO';
-  DM.QryPedidos_itens.ParamByName('CODIGO').AsInteger :=
-  DSItens.DataSet.FieldByName('CODIGO').AsInteger;
-  DM.QryPedidos_itens.ExecSQL();
+  if not DSItens.DataSet.IsEmpty then
+    //DSItens.DataSet.Delete;
+    DM.QryPedidos_itens.SQL.Text := 'DELETE FROM PEDIDOS_ITENS WHERE CODIGO = :CODIGO';
+    DM.QryPedidos_itens.ParamByName('CODIGO').AsInteger :=
+    DSItens.DataSet.FieldByName('CODIGO').AsInteger;
+    DM.QryPedidos_itens.ExecSQL;
 
 end;
 

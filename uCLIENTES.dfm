@@ -20,7 +20,7 @@ object Form2: TForm2
     Align = alTop
     TabOrder = 0
     ExplicitWidth = 622
-    object Edit1: TEdit
+    object edtPesquisaCliente: TEdit
       Left = 32
       Top = 22
       Width = 273
@@ -134,7 +134,7 @@ object Form2: TForm2
     end
   end
   object DSClientes: TDataSource
-    DataSet = DM.tblClientes
+    DataSet = DM.QryClientes
     Left = 416
     Top = 200
   end

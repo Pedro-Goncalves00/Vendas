@@ -12,7 +12,7 @@ type
     Panel1: TPanel;
     DBGrid1: TDBGrid;
     DSClientes: TDataSource;
-    Edit1: TEdit;
+    edtPesquisaCliente: TEdit;
     BitBtn1: TBitBtn;
     BitBtn2: TBitBtn;
     Panel2: TPanel;
