@@ -21,20 +21,21 @@ object Form3: TForm3
     BevelOuter = bvNone
     TabOrder = 0
     ExplicitWidth = 622
-    object Edit1: TEdit
+    object editBuscaProdutos: TEdit
       Left = 16
       Top = 18
       Width = 273
       Height = 23
       TabOrder = 0
     end
-    object BitBtn1: TBitBtn
+    object btnBuscaProdutos: TBitBtn
       Left = 312
       Top = 17
       Width = 75
       Height = 25
       Caption = 'Pesquisar'
       TabOrder = 1
+      OnClick = btnBuscaProdutosClick
     end
     object BitBtn2: TBitBtn
       Left = 533

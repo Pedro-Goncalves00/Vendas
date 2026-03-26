@@ -29,8 +29,8 @@ object DM: TDM
       '  CIDADE, '
       '  UF'
       ' FROM CLIENTES')
-    Left = 170
-    Top = 43
+    Left = 154
+    Top = 35
     object QryClientesCODIGO: TIntegerField
       AutoGenerateValue = arAutoInc
       FieldName = 'CODIGO'
@@ -70,8 +70,8 @@ object DM: TDM
     Connection = FDConnection1
     ResourceOptions.AssignedValues = [rvEscapeExpand]
     TableName = 'PRODUTOS'
-    Left = 328
-    Top = 40
+    Left = 232
+    Top = 288
     object tbPRODUTOSCODIGO: TIntegerField
       AutoGenerateValue = arAutoInc
       FieldName = 'CODIGO'
@@ -322,7 +322,36 @@ object DM: TDM
     Connection = FDConnection1
     ResourceOptions.AssignedValues = [rvEscapeExpand]
     TableName = 'CLIENTES'
-    Left = 232
-    Top = 40
+    Left = 272
+    Top = 32
+  end
+  object QryProdutos: TFDQuery
+    Active = True
+    Connection = FDConnection1
+    SQL.Strings = (
+      'SELECT * FROM PRODUTOS')
+    Left = 376
+    Top = 48
+    object QryProdutosCODIGO: TIntegerField
+      FieldName = 'CODIGO'
+      Origin = 'CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object QryProdutosDESCRICAO: TWideStringField
+      FieldName = 'DESCRICAO'
+      Origin = 'DESCRICAO'
+      Size = 250
+    end
+    object QryProdutosPRECO: TSingleField
+      FieldName = 'PRECO'
+      Origin = 'PRECO'
+      Required = True
+    end
+    object QryProdutosESTOQUE: TIntegerField
+      FieldName = 'ESTOQUE'
+      Origin = 'ESTOQUE'
+      Required = True
+    end
   end
 end

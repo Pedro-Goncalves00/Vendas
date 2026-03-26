@@ -27,13 +27,14 @@ object Form2: TForm2
       Height = 23
       TabOrder = 0
     end
-    object BitBtn1: TBitBtn
+    object bntBuscarClientes: TBitBtn
       Left = 328
       Top = 21
       Width = 75
       Height = 25
       Caption = 'Pesquisar'
       TabOrder = 1
+      OnClick = bntBuscarClientesClick
     end
     object BitBtn2: TBitBtn
       Left = 549

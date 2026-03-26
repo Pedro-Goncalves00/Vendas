@@ -45,7 +45,9 @@ object DM: TDM
     end
     object QryClientesCNPJ_CPF: TWideStringField
       FieldName = 'CNPJ_CPF'
+      KeyFields = 'CNPJ_CPF'
       Origin = 'CNPJ_CPF'
+      Size = 14
     end
     object QryClientesEMAIL: TWideStringField
       FieldName = 'EMAIL'
@@ -98,12 +100,19 @@ object DM: TDM
   object tblPedidos: TFDTable
     Active = True
     IndexFieldNames = 'CODIGO'
-    DetailFields = 'CODIGO'
+    DetailFields = 'CODIGO;COD_CLI'
     Connection = FDConnection1
     ResourceOptions.AssignedValues = [rvEscapeExpand]
+    UpdateOptions.KeyFields = 'CODIGO'
     TableName = 'PEDIDOS'
     Left = 40
     Top = 128
+    object tblPedidosDATA: TSQLTimeStampField
+      FieldName = 'DATA'
+      Origin = 'DATA'
+      Required = True
+      EditMask = '!99/99/0000;1;_'
+    end
     object tblPedidosCODIGO: TIntegerField
       AutoGenerateValue = arAutoInc
       FieldName = 'CODIGO'
@@ -118,17 +127,11 @@ object DM: TDM
     object tblPedidosNOME_CLIENTE: TStringField
       FieldKind = fkLookup
       FieldName = 'NOME_CLIENTE'
-      LookupDataSet = QryPedidos
+      LookupDataSet = QryClientes
       LookupKeyFields = 'NOME'
       LookupResultField = 'NOME'
       KeyFields = 'COD_CLI'
       Lookup = True
-    end
-    object tblPedidosDATA: TSQLTimeStampField
-      FieldName = 'DATA'
-      Origin = 'DATA'
-      Required = True
-      EditMask = '!99/99/00;1;_'
     end
     object tblPedidosTOTAL: TIntegerField
       FieldName = 'TOTAL'
@@ -262,9 +265,16 @@ object DM: TDM
       'FROM PEDIDOS_ITENS ITEM'
       'INNER JOIN PEDIDOS PED ON ITEM.COD_PED = PED.CODIGO'
       'LEFT JOIN PRODUTOS PROD ON ITEM.COD_PROD = PROD.CODIGO '
-      '--WHERE CODIGO = :CODIGO')
+      'WHERE CODIGO = :CODIGO')
     Left = 340
     Top = 280
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end>
     object QryPedidos_itensDATA: TSQLTimeStampField
       FieldName = 'DATA'
       Origin = 'DATA'

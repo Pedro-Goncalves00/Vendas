@@ -57,6 +57,11 @@ type
     QryPedidos_itensQTDE: TIntegerField;
     QryPedidos_itensPRECO_UNIT: TSingleField;
     QryPedidos_itensSUBTOTAL: TIntegerField;
+    QryProdutos: TFDQuery;
+    QryProdutosCODIGO: TIntegerField;
+    QryProdutosDESCRICAO: TWideStringField;
+    QryProdutosPRECO: TSingleField;
+    QryProdutosESTOQUE: TIntegerField;
   private
     { Private declarations }
   public

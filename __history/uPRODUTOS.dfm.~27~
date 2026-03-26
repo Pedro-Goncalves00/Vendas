@@ -46,6 +46,48 @@ object Form3: TForm3
       OnClick = BitBtn2Click
     end
   end
+  object Panel2: TPanel
+    Left = 0
+    Top = 400
+    Width = 624
+    Height = 41
+    Align = alBottom
+    TabOrder = 1
+    ExplicitTop = 392
+    ExplicitWidth = 622
+    object btnCadastrar: TBitBtn
+      Left = 1
+      Top = 1
+      Width = 75
+      Height = 39
+      Align = alLeft
+      Caption = 'Cadastrar'
+      ModalResult = 2
+      TabOrder = 0
+      OnClick = btnCadastrarClick
+    end
+    object btnEditar: TBitBtn
+      Left = 76
+      Top = 1
+      Width = 75
+      Height = 39
+      Align = alLeft
+      Caption = 'Editar'
+      TabOrder = 1
+      OnClick = btnEditarClick
+    end
+    object btnExcluir: TBitBtn
+      Left = 548
+      Top = 1
+      Width = 75
+      Height = 39
+      Align = alRight
+      Caption = 'Excluir'
+      TabOrder = 2
+      OnClick = btnExcluirClick
+      ExplicitLeft = 546
+    end
+  end
   object DBGrid1: TDBGrid
     Left = 0
     Top = 49
@@ -54,7 +96,7 @@ object Form3: TForm3
     Align = alClient
     DataSource = DSProdutos
     ReadOnly = True
-    TabOrder = 1
+    TabOrder = 2
     TitleFont.Charset = DEFAULT_CHARSET
     TitleFont.Color = clWindowText
     TitleFont.Height = -12
@@ -83,57 +125,9 @@ object Form3: TForm3
         Visible = True
       end>
   end
-  object Panel2: TPanel
-    Left = 0
-    Top = 400
-    Width = 624
-    Height = 41
-    Align = alBottom
-    TabOrder = 2
-    ExplicitLeft = 232
-    ExplicitTop = 296
-    ExplicitWidth = 185
-    object btnCadastrar: TBitBtn
-      Left = 1
-      Top = 1
-      Width = 75
-      Height = 39
-      Align = alLeft
-      Caption = 'Cadastrar'
-      ModalResult = 2
-      TabOrder = 0
-      OnClick = btnCadastrarClick
-      ExplicitLeft = 0
-      ExplicitTop = 6
-    end
-    object btnEditar: TBitBtn
-      Left = 76
-      Top = 1
-      Width = 75
-      Height = 39
-      Align = alLeft
-      Caption = 'Editar'
-      TabOrder = 1
-      ExplicitLeft = 344
-      ExplicitTop = 6
-      ExplicitHeight = 25
-    end
-    object btnCancelar: TBitBtn
-      Left = 548
-      Top = 1
-      Width = 75
-      Height = 39
-      Align = alRight
-      Caption = 'Cancelar'
-      ModalResult = 2
-      TabOrder = 2
-      ExplicitLeft = 549
-      ExplicitTop = 6
-    end
-  end
   object DSProdutos: TDataSource
     DataSet = DM.tbPRODUTOS
-    Left = 416
-    Top = 136
+    Left = 480
+    Top = 216
   end
 end

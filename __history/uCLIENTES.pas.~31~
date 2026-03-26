@@ -12,7 +12,7 @@ type
     Panel1: TPanel;
     DBGrid1: TDBGrid;
     DSClientes: TDataSource;
-    Edit1: TEdit;
+    edtPesquisaCliente: TEdit;
     BitBtn1: TBitBtn;
     BitBtn2: TBitBtn;
     Panel2: TPanel;
@@ -22,6 +22,7 @@ type
     procedure BitBtn2Click(Sender: TObject);
     procedure btnCadastrarClick(Sender: TObject);
     procedure BitBtn4Click(Sender: TObject);
+    procedure BitBtn5Click(Sender: TObject);
   private
     { Private declarations }
   public
@@ -42,18 +43,25 @@ end;
 
 procedure TForm2.BitBtn4Click(Sender: TObject);
 begin
-//  CadastroClientes.Form4.Create(nil);
-//  DSClientes.DataSet.Edit;
-//  CadastroClientes.Form4.Show;
+  Form4 := TForm4.Create(nil);
+  DSClientes.DataSet.Edit;
+  Form4.ShowModal;
+end;
+
+procedure TForm2.BitBtn5Click(Sender: TObject);
+begin
+  DSClientes.DataSet.Delete;
+  ShowMessage('Cadastro excluído');
 end;
 
 procedure TForm2.btnCadastrarClick(Sender: TObject);
 begin
-  Form4 := Form4.Create(Self);
+  Form4 := TForm4.Create(Self);
+  Form4.DataSource1.DataSet.Insert;
   try
-    CadastroClientes.Form4.ShowModal;
+    Form4.ShowModal;
   finally
-    CadastroClientes.Form4.Free;
+    Form4.Free;
   end;
 end;
 

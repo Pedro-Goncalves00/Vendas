@@ -13,15 +13,16 @@ type
     Edit1: TEdit;
     BitBtn1: TBitBtn;
     BitBtn2: TBitBtn;
-    DBGrid1: TDBGrid;
     DSProdutos: TDataSource;
     Panel2: TPanel;
     btnCadastrar: TBitBtn;
     btnEditar: TBitBtn;
     btnExcluir: TBitBtn;
+    DBGrid1: TDBGrid;
     procedure btnCadastrarClick(Sender: TObject);
     procedure BitBtn2Click(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
+    procedure btnEditarClick(Sender: TObject);
   private
     { Private declarations }
   public
@@ -43,6 +44,7 @@ end;
 procedure TForm3.btnCadastrarClick(Sender: TObject);
 begin
   Produtos := TProdutos.Create(Self);
+  Produtos.DataSource1.DataSet.Insert;
   try
     Produtos.ShowModal;
   finally
@@ -50,10 +52,17 @@ begin
   end;
 end;
 
+procedure TForm3.btnEditarClick(Sender: TObject);
+begin
+  Produtos := TProdutos.Create(nil);
+  DSProdutos.DataSet.Edit;
+  Produtos.ShowModal;
+end;
+
 procedure TForm3.btnExcluirClick(Sender: TObject);
 begin
   DSProdutos.DataSet.Delete;
-  ShowMessage('adastro Excluído');
+  ShowMessage('Cadastro Excluído');
 end;
 
 end.

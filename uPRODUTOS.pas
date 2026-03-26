@@ -10,8 +10,8 @@ uses
 type
   TForm3 = class(TForm)
     Panel1: TPanel;
-    Edit1: TEdit;
-    BitBtn1: TBitBtn;
+    editBuscaProdutos: TEdit;
+    btnBuscaProdutos: TBitBtn;
     BitBtn2: TBitBtn;
     DSProdutos: TDataSource;
     Panel2: TPanel;
@@ -23,6 +23,7 @@ type
     procedure BitBtn2Click(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
     procedure btnEditarClick(Sender: TObject);
+    procedure btnBuscaProdutosClick(Sender: TObject);
   private
     { Private declarations }
   public
@@ -39,6 +40,16 @@ implementation
 procedure TForm3.BitBtn2Click(Sender: TObject);
 begin
   DSProdutos.DataSet.Refresh;
+end;
+
+procedure TForm3.btnBuscaProdutosClick(Sender: TObject);
+var
+  Pesquisa : string;
+begin
+  Pesquisa := editBuscaProdutos.Text;
+  DM.QryProdutos.SQL.Text := ('SELECT * FROM PRODUTOS WHERE DESCRICAO CONTAINING :DESCRICAO');
+  DM.QryProdutos.ParamByName('DESCRICAO').AsString := Pesquisa;
+  DM.QryProdutos.Open;
 end;
 
 procedure TForm3.btnCadastrarClick(Sender: TObject);
