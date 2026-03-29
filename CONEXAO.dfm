@@ -29,8 +29,8 @@ object DM: TDM
       '  CIDADE, '
       '  UF'
       ' FROM CLIENTES')
-    Left = 170
-    Top = 43
+    Left = 154
+    Top = 35
     object QryClientesCODIGO: TIntegerField
       AutoGenerateValue = arAutoInc
       FieldName = 'CODIGO'
@@ -45,7 +45,9 @@ object DM: TDM
     end
     object QryClientesCNPJ_CPF: TWideStringField
       FieldName = 'CNPJ_CPF'
+      KeyFields = 'CNPJ_CPF'
       Origin = 'CNPJ_CPF'
+      Size = 14
     end
     object QryClientesEMAIL: TWideStringField
       FieldName = 'EMAIL'
@@ -68,8 +70,8 @@ object DM: TDM
     Connection = FDConnection1
     ResourceOptions.AssignedValues = [rvEscapeExpand]
     TableName = 'PRODUTOS'
-    Left = 328
-    Top = 40
+    Left = 232
+    Top = 288
     object tbPRODUTOSCODIGO: TIntegerField
       AutoGenerateValue = arAutoInc
       FieldName = 'CODIGO'
@@ -98,12 +100,19 @@ object DM: TDM
   object tblPedidos: TFDTable
     Active = True
     IndexFieldNames = 'CODIGO'
-    DetailFields = 'CODIGO'
+    DetailFields = 'CODIGO;COD_CLI'
     Connection = FDConnection1
     ResourceOptions.AssignedValues = [rvEscapeExpand]
+    UpdateOptions.KeyFields = 'CODIGO'
     TableName = 'PEDIDOS'
     Left = 40
     Top = 128
+    object tblPedidosDATA: TSQLTimeStampField
+      FieldName = 'DATA'
+      Origin = 'DATA'
+      Required = True
+      EditMask = '!99/99/0000;1;_'
+    end
     object tblPedidosCODIGO: TIntegerField
       AutoGenerateValue = arAutoInc
       FieldName = 'CODIGO'
@@ -115,11 +124,14 @@ object DM: TDM
       Origin = 'COD_CLI'
       Required = True
     end
-    object tblPedidosDATA: TSQLTimeStampField
-      FieldName = 'DATA'
-      Origin = 'DATA'
-      Required = True
-      EditMask = '!99/99/00;1;_'
+    object tblPedidosNOME_CLIENTE: TStringField
+      FieldKind = fkLookup
+      FieldName = 'NOME_CLIENTE'
+      LookupDataSet = QryClientes
+      LookupKeyFields = 'NOME'
+      LookupResultField = 'NOME'
+      KeyFields = 'COD_CLI'
+      Lookup = True
     end
     object tblPedidosTOTAL: TIntegerField
       FieldName = 'TOTAL'
@@ -164,8 +176,18 @@ object DM: TDM
       FieldName = 'SUBTOTAL'
       Origin = 'SUBTOTAL'
     end
+    object tblPedidosItensNOME: TStringField
+      FieldKind = fkLookup
+      FieldName = 'NOME'
+      LookupDataSet = tblPedidos
+      LookupKeyFields = 'COD_CLI'
+      LookupResultField = 'COD_CLI'
+      KeyFields = 'COD_PED'
+      Lookup = True
+    end
   end
   object QryPedidos: TFDQuery
+    Active = True
     IndexFieldNames = 'COD_CLI'
     Connection = FDConnection1
     SQL.Strings = (
@@ -197,6 +219,7 @@ object DM: TDM
       FieldName = 'DATA'
       Origin = 'DATA'
       Required = True
+      EditMask = '!99/99/0000;1;_'
     end
     object QryPedidosNOME: TWideStringField
       AutoGenerateValue = arDefault
@@ -223,6 +246,7 @@ object DM: TDM
     object QryPedidosTOTAL: TIntegerField
       FieldName = 'TOTAL'
       Origin = 'TOTAL'
+      DisplayFormat = ',0.00'
     end
   end
   object QryPedidos_itens: TFDQuery
@@ -241,21 +265,31 @@ object DM: TDM
       'FROM PEDIDOS_ITENS ITEM'
       'INNER JOIN PEDIDOS PED ON ITEM.COD_PED = PED.CODIGO'
       'LEFT JOIN PRODUTOS PROD ON ITEM.COD_PROD = PROD.CODIGO '
-      '')
+      'WHERE CODIGO = :CODIGO')
     Left = 340
     Top = 280
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end>
     object QryPedidos_itensDATA: TSQLTimeStampField
       FieldName = 'DATA'
       Origin = 'DATA'
       Required = True
-      EditMask = '!99/99/00;1;_'
+    end
+    object QryPedidos_itensCOD_PED: TIntegerField
+      FieldName = 'COD_PED'
+      Origin = 'COD_PED'
+      Required = True
     end
     object QryPedidos_itensCODIGO: TIntegerField
-      AutoGenerateValue = arAutoInc
       FieldName = 'CODIGO'
       Origin = 'CODIGO'
       ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      ReadOnly = True
+      Required = True
     end
     object QryPedidos_itensCOD_PROD: TIntegerField
       FieldName = 'COD_PROD'
@@ -280,6 +314,44 @@ object DM: TDM
     object QryPedidos_itensSUBTOTAL: TIntegerField
       FieldName = 'SUBTOTAL'
       Origin = 'SUBTOTAL'
+    end
+  end
+  object tblClientes: TFDTable
+    Active = True
+    IndexFieldNames = 'CODIGO'
+    Connection = FDConnection1
+    ResourceOptions.AssignedValues = [rvEscapeExpand]
+    TableName = 'CLIENTES'
+    Left = 272
+    Top = 32
+  end
+  object QryProdutos: TFDQuery
+    Active = True
+    Connection = FDConnection1
+    SQL.Strings = (
+      'SELECT * FROM PRODUTOS')
+    Left = 376
+    Top = 48
+    object QryProdutosCODIGO: TIntegerField
+      FieldName = 'CODIGO'
+      Origin = 'CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object QryProdutosDESCRICAO: TWideStringField
+      FieldName = 'DESCRICAO'
+      Origin = 'DESCRICAO'
+      Size = 250
+    end
+    object QryProdutosPRECO: TSingleField
+      FieldName = 'PRECO'
+      Origin = 'PRECO'
+      Required = True
+    end
+    object QryProdutosESTOQUE: TIntegerField
+      FieldName = 'ESTOQUE'
+      Origin = 'ESTOQUE'
+      Required = True
     end
   end
 end

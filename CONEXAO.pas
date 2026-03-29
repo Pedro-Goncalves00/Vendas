@@ -34,13 +34,6 @@ type
     QryPedidosTOTAL: TIntegerField;
     QryPedidos_itens: TFDQuery;
     QryPedidosCOD_CLI: TIntegerField;
-    QryPedidos_itensDATA: TSQLTimeStampField;
-    QryPedidos_itensCODIGO: TIntegerField;
-    QryPedidos_itensCOD_PROD: TIntegerField;
-    QryPedidos_itensDESCRICAO: TWideStringField;
-    QryPedidos_itensQTDE: TIntegerField;
-    QryPedidos_itensPRECO_UNIT: TSingleField;
-    QryPedidos_itensSUBTOTAL: TIntegerField;
     QryClientesCODIGO: TIntegerField;
     QryClientesNOME: TWideStringField;
     QryClientesCNPJ_CPF: TWideStringField;
@@ -53,6 +46,22 @@ type
     tblPedidosItensPRECO_UNIT: TSingleField;
     tblPedidosItensSUBTOTAL: TIntegerField;
     tblPedidosItensCOD_PED: TIntegerField;
+    tblClientes: TFDTable;
+    tblPedidosNOME_CLIENTE: TStringField;
+    tblPedidosItensNOME: TStringField;
+    QryPedidos_itensDATA: TSQLTimeStampField;
+    QryPedidos_itensCOD_PED: TIntegerField;
+    QryPedidos_itensCODIGO: TIntegerField;
+    QryPedidos_itensCOD_PROD: TIntegerField;
+    QryPedidos_itensDESCRICAO: TWideStringField;
+    QryPedidos_itensQTDE: TIntegerField;
+    QryPedidos_itensPRECO_UNIT: TSingleField;
+    QryPedidos_itensSUBTOTAL: TIntegerField;
+    QryProdutos: TFDQuery;
+    QryProdutosCODIGO: TIntegerField;
+    QryProdutosDESCRICAO: TWideStringField;
+    QryProdutosPRECO: TSingleField;
+    QryProdutosESTOQUE: TIntegerField;
   private
     { Private declarations }
   public

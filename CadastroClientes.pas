@@ -16,7 +16,7 @@ type
     Label2: TLabel;
     DBEdit2: TDBEdit;
     Label3: TLabel;
-    DBEdit3: TDBEdit;
+    edtCPFCNPJ: TDBEdit;
     Label4: TLabel;
     DBEdit4: TDBEdit;
     Label5: TLabel;
@@ -26,10 +26,11 @@ type
     BitBtn1: TBitBtn;
     BitBtn2: TBitBtn;
     procedure BitBtn1Click(Sender: TObject);
-    procedure DBEdit3Exit(Sender: TObject);
-    procedure DBEdit3Enter(Sender: TObject);
+    procedure edtCPFCNPJExit(Sender: TObject);
+    procedure edtCPFCNPJEnter(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure BitBtn2Click(Sender: TObject);
+    procedure DBEdit2Exit(Sender: TObject);
   private
     { Private declarations }
   public
@@ -45,6 +46,8 @@ implementation
 
 procedure TForm4.BitBtn1Click(Sender: TObject);
 begin
+  if edtCPFCNPJ.text = '' then
+    ShowMessage('Campo de CPF/CNPJ não pode ser vazio');
   DataSource1.DataSet.Insert;
 end;
 
@@ -54,21 +57,26 @@ begin
   DataSource1.DataSet.Cancel;
 end;
 
-procedure TForm4.DBEdit3Enter(Sender: TObject);
+procedure TForm4.DBEdit2Exit(Sender: TObject);
 begin
-  DBEdit3.Field.EditMask := '';
+  DBEdit4.Color := clWindow;
 end;
 
-procedure TForm4.DBEdit3Exit(Sender: TObject);
+procedure TForm4.edtCPFCNPJEnter(Sender: TObject);
+begin
+  edtCPFCNPJ.Field.EditMask := '';
+end;
+
+procedure TForm4.edtCPFCNPJExit(Sender: TObject);
 var
   Texto : string;
 begin
-  Texto := DBEdit3.Text;
+  Texto := edtCPFCNPJ.Text;
 
-  if Length(Texto) = 11 then
-    DBEdit3.Field.EditMask := '00\.000\.000\/0000\-00;00;_';
   if Length(Texto) = 14 then
-   DBEdit3.Field.EditMask := '000\.000\.000\-00;0;_'
+    edtCPFCNPJ.Field.EditMask := '00\.000\.000\/0000\-00;00;';
+  if Length(Texto) = 11 then
+   edtCPFCNPJ.Field.EditMask := '000\.000\.000\-00;00;'
 end;
 
 procedure TForm4.FormShow(Sender: TObject);
@@ -76,7 +84,8 @@ begin
   if not (DataSource1.DataSet.State in [dsInsert, dsEdit]) then
     DataSource1.DataSet.Insert;
   if DBEdit2.Text = '' then
-  DBEdit2.Color := clDkGray;
+  DBEdit2.Color := clDkGray
+       
 end;
 
 end.

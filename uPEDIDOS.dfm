@@ -21,7 +21,6 @@ object Pedidos: TPedidos
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 0
-    ExplicitWidth = 703
     object Edit1: TEdit
       Left = 24
       Top = 18
@@ -54,9 +53,7 @@ object Pedidos: TPedidos
     Height = 60
     Align = alBottom
     TabOrder = 1
-    ExplicitTop = 368
-    ExplicitWidth = 703
-    object BitBtn3: TBitBtn
+    object btnNovo: TBitBtn
       Left = 1
       Top = 1
       Width = 75
@@ -64,9 +61,9 @@ object Pedidos: TPedidos
       Align = alLeft
       Caption = 'Novo'
       TabOrder = 0
-      OnClick = BitBtn3Click
+      OnClick = btnNovoClick
     end
-    object BitBtn4: TBitBtn
+    object btnEditar: TBitBtn
       Left = 76
       Top = 1
       Width = 75
@@ -74,9 +71,9 @@ object Pedidos: TPedidos
       Align = alLeft
       Caption = 'Editar'
       TabOrder = 1
-      OnClick = BitBtn4Click
+      OnClick = btnEditarClick
     end
-    object BitBtn5: TBitBtn
+    object btnDeletar: TBitBtn
       Left = 629
       Top = 1
       Width = 75
@@ -84,8 +81,7 @@ object Pedidos: TPedidos
       Align = alRight
       Caption = 'Excluir'
       TabOrder = 2
-      OnClick = BitBtn5Click
-      ExplicitLeft = 627
+      OnClick = btnDeletarClick
     end
   end
   object DBGrid1: TDBGrid
@@ -105,13 +101,18 @@ object Pedidos: TPedidos
     Columns = <
       item
         Expanded = False
+        FieldName = 'DATA'
+        Width = 100
+        Visible = True
+      end
+      item
+        Expanded = False
         FieldName = 'CODIGO'
         Visible = True
       end
       item
         Expanded = False
-        FieldName = 'DATA'
-        Width = 100
+        FieldName = 'COD_CLI'
         Visible = True
       end
       item
@@ -136,37 +137,8 @@ object Pedidos: TPedidos
       end>
   end
   object DSPedidos: TDataSource
-    DataSet = DM.QryPedidos
+    DataSet = DM.tblPedidos
     Left = 496
     Top = 232
-  end
-  object FDTable1: TFDTable
-    Active = True
-    IndexFieldNames = 'CODIGO'
-    DetailFields = 'CODIGO'
-    Connection = DM.FDConnection1
-    ResourceOptions.AssignedValues = [rvEscapeExpand]
-    TableName = 'PEDIDOS'
-    Left = 416
-    Top = 240
-    object FDTable1CODIGO: TIntegerField
-      AutoGenerateValue = arAutoInc
-      FieldName = 'CODIGO'
-      Origin = 'CODIGO'
-    end
-    object FDTable1COD_CLI: TIntegerField
-      FieldName = 'COD_CLI'
-      Origin = 'COD_CLI'
-      Required = True
-    end
-    object FDTable1DATA: TSQLTimeStampField
-      FieldName = 'DATA'
-      Origin = 'DATA'
-      Required = True
-    end
-    object FDTable1TOTAL: TIntegerField
-      FieldName = 'TOTAL'
-      Origin = 'TOTAL'
-    end
   end
 end

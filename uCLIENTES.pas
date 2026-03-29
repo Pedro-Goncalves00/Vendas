@@ -12,8 +12,8 @@ type
     Panel1: TPanel;
     DBGrid1: TDBGrid;
     DSClientes: TDataSource;
-    Edit1: TEdit;
-    BitBtn1: TBitBtn;
+    edtPesquisaCliente: TEdit;
+    bntBuscarClientes: TBitBtn;
     BitBtn2: TBitBtn;
     Panel2: TPanel;
     btnCadastrar: TBitBtn;
@@ -23,6 +23,7 @@ type
     procedure btnCadastrarClick(Sender: TObject);
     procedure BitBtn4Click(Sender: TObject);
     procedure BitBtn5Click(Sender: TObject);
+    procedure bntBuscarClientesClick(Sender: TObject);
   private
     { Private declarations }
   public
@@ -52,6 +53,16 @@ procedure TForm2.BitBtn5Click(Sender: TObject);
 begin
   DSClientes.DataSet.Delete;
   ShowMessage('Cadastro excluído');
+end;
+
+procedure TForm2.bntBuscarClientesClick(Sender: TObject);
+var
+  Pesquisa : string;
+begin
+  Pesquisa := edtPesquisaCliente.Text;
+  DM.QryClientes.SQL.Text := ('SELECT * FROM CLIENTES WHERE NOME CONTAINING :NOME' );
+  DM.QryClientes.ParamByName('NOME').AsString := Pesquisa;
+  DM.QryClientes.Open;
 end;
 
 procedure TForm2.btnCadastrarClick(Sender: TObject);

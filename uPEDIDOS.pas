@@ -18,19 +18,14 @@ type
     Edit1: TEdit;
     BitBtn1: TBitBtn;
     BitBtn2: TBitBtn;
-    BitBtn3: TBitBtn;
-    BitBtn4: TBitBtn;
-    BitBtn5: TBitBtn;
+    btnNovo: TBitBtn;
+    btnEditar: TBitBtn;
+    btnDeletar: TBitBtn;
     DSPedidos: TDataSource;
-    FDTable1: TFDTable;
-    FDTable1CODIGO: TIntegerField;
-    FDTable1COD_CLI: TIntegerField;
-    FDTable1DATA: TSQLTimeStampField;
-    FDTable1TOTAL: TIntegerField;
     procedure BitBtn2Click(Sender: TObject);
-    procedure BitBtn3Click(Sender: TObject);
-    procedure BitBtn4Click(Sender: TObject);
-    procedure BitBtn5Click(Sender: TObject);
+    procedure btnNovoClick(Sender: TObject);
+    procedure btnEditarClick(Sender: TObject);
+    procedure btnDeletarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
   private
     { Private declarations }
@@ -52,25 +47,36 @@ begin
   DSPedidos.DataSet.Refresh;
 end;
 
-procedure TPedidos.BitBtn3Click(Sender: TObject);
+procedure TPedidos.btnNovoClick(Sender: TObject);
 begin
   Pedidos_itens := TPedidos_itens.Create(self);
+  try
   Pedidos_itens.DataSource1.DataSet.Insert;
   Pedidos_itens.DSItens.DataSet.Insert;
   Pedidos_itens.ShowModal;
+  finally
+    Pedidos_itens.free;
+  end;
 end;
 
-procedure TPedidos.BitBtn4Click(Sender: TObject);
+procedure TPedidos.btnEditarClick(Sender: TObject);
 begin
-  Pedidos_itens := TPedidos_itens.Create(nil);
+  Pedidos_itens := TPedidos_itens.Create(self);
+  try
   Pedidos_itens.DataSource1.DataSet.Edit;
   Pedidos_itens.DSItens.DataSet.Edit;
   Pedidos_itens.ShowModal;
+  finally
+    Pedidos_itens.Free;
+  end;
 end;
 
-procedure TPedidos.BitBtn5Click(Sender: TObject);
+procedure TPedidos.btnDeletarClick(Sender: TObject);
 begin
-  DSPedidos.DataSet.Delete;
+  DM.QryPedidos.SQL.Text := 'DELETE FROM PEDIDOS WHERE CODIGO = :CODIGO';
+  DM.QryPedidos.ParamByName('CODIGO').AsInteger :=
+  DSPedidos.DataSet.FieldByName('CODIGO').AsInteger;
+  DM.QryPedidos.ExecSQL;
   ShowMessage('Pedido excluído');
 end;
 
