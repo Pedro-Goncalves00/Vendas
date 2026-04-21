@@ -1,0 +1,45 @@
+program Vendas;
+
+
+
+
+
+
+
+
+
+
+
+
+
+uses
+  Vcl.Forms,
+  model.conexao in 'src\model\conexao\model.conexao.pas' {Conexao: TDataModule},
+  view.Cadastro.Clientes in 'src\view\view.Cadastro.Clientes.pas' {viewCadastroClientes},
+  view.Cadastro.Produtos in 'src\view\view.Cadastro.Produtos.pas' {viewCadastroProdutos},
+  view.Clientes in 'src\view\view.Clientes.pas' {viewClientes},
+  view.Pedidos_Itens in 'src\view\view.Pedidos_Itens.pas' {viewPedidos_itens},
+  view.Principal in 'src\view\view.Principal.pas' {viewPrincipal},
+  view.Produtos in 'src\view\view.Produtos.pas' {viewProdutos},
+  view.Pedidos in 'src\view\view.Pedidos.pas' {viewPedidos},
+  model.Clientes in 'src\model\model.Clientes.pas',
+  DAO.Clientes in 'src\DAO\DAO.Clientes.pas';
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.MainFormOnTaskbar := True;
+  Application.CreateForm(TviewPrincipal, viewPrincipal);
+  Application.CreateForm(TConexao, Conexao);
+  Application.CreateForm(TviewCadastroClientes, viewCadastroClientes);
+  Application.CreateForm(TviewCadastroProdutos, viewCadastroProdutos);
+  Application.CreateForm(TviewClientes, viewClientes);
+  Application.CreateForm(TviewPedidos_itens, viewPedidos_itens);
+  Application.CreateForm(TviewPrincipal, viewPrincipal);
+  Application.CreateForm(TviewProdutos, viewProdutos);
+  Application.CreateForm(TviewProdutos, viewProdutos);
+  Application.CreateForm(TviewProdutos, viewProdutos);
+  Application.CreateForm(TviewPedidos, viewPedidos);
+  Application.Run;
+end.

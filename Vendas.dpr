@@ -1,28 +1,37 @@
 program Vendas;
 
+
+
+
+
+
+
+
+
+
+
+
+
 uses
   Vcl.Forms,
-  uPrincipal in 'uPrincipal.pas' {Form1},
-  CONEXAO in 'CONEXAO.pas' {DM: TDataModule},
-  uCLIENTES in 'uCLIENTES.pas' {Form2},
-  uPRODUTOS in 'uPRODUTOS.pas' {Form3},
-  CadastroClientes in 'CadastroClientes.pas' {Form4},
-  uCadastroProdutos in 'uCadastroProdutos.pas' {Produtos},
-  uPEDIDOS in 'uPEDIDOS.pas' {Pedidos},
-  uPEDIDOS_ITENS in 'uPEDIDOS_ITENS.pas' {Pedidos_itens};
+  model.conexao in 'src\model\conexao\model.conexao.pas' {Conexao: TDataModule},
+  view.Cadastro.Clientes in 'src\view\view.Cadastro.Clientes.pas' {viewCadastroClientes},
+  view.Cadastro.Produtos in 'src\view\view.Cadastro.Produtos.pas' {viewCadastroProdutos},
+  view.Clientes in 'src\view\view.Clientes.pas' {viewClientes},
+  view.Pedidos_Itens in 'src\view\view.Pedidos_Itens.pas' {viewPedidos_itens},
+  view.Principal in 'src\view\view.Principal.pas' {viewPrincipal},
+  view.Produtos in 'src\view\view.Produtos.pas' {viewProdutos},
+  view.Pedidos in 'src\view\view.Pedidos.pas' {viewPedidos},
+  model.Clientes in 'src\model\model.Clientes.pas',
+  DAO.Clientes in 'src\DAO\DAO.Clientes.pas',
+  Controller.Clientes in 'src\cotroller\Controller.Clientes.pas';
 
 {$R *.res}
 
 begin
   Application.Initialize;
   Application.MainFormOnTaskbar := True;
-  Application.CreateForm(TForm1, Form1);
-  Application.CreateForm(TForm2, Form2);
-  Application.CreateForm(TForm3, Form3);
-  Application.CreateForm(TDM, DM);
-  Application.CreateForm(TForm4, Form4);
-  Application.CreateForm(TProdutos, Produtos);
-  Application.CreateForm(TPedidos, Pedidos);
-  Application.CreateForm(TPedidos_itens, Pedidos_itens);
+  Application.CreateForm(TviewPrincipal, viewPrincipal);
+  Application.CreateForm(TConexao, Conexao);
   Application.Run;
 end.

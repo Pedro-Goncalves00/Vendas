@@ -1,0 +1,16 @@
+object ClienteDAO: TClienteDAO
+  Height = 480
+  Width = 640
+  object FDQuery1: TFDQuery
+    Left = 128
+    Top = 72
+  end
+  object FDTransaction1: TFDTransaction
+    Left = 248
+    Top = 64
+  end
+  object FDTable1: TFDTable
+    Left = 320
+    Top = 128
+  end
+end

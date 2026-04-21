@@ -125,39 +125,42 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="uPrincipal.pas">
-            <Form>Form1</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
-        <DCCReference Include="CONEXAO.pas">
-            <Form>DM</Form>
+        <DCCReference Include="src\model\conexao\model.conexao.pas">
+            <Form>Conexao</Form>
             <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="uCLIENTES.pas">
-            <Form>Form2</Form>
+        <DCCReference Include="src\view\view.Cadastro.Clientes.pas">
+            <Form>viewCadastroClientes</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="uPRODUTOS.pas">
-            <Form>Form3</Form>
+        <DCCReference Include="src\view\view.Cadastro.Produtos.pas">
+            <Form>viewCadastroProdutos</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="CadastroClientes.pas">
-            <Form>Form4</Form>
+        <DCCReference Include="src\view\view.Clientes.pas">
+            <Form>viewClientes</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="uCadastroProdutos.pas">
-            <Form>Produtos</Form>
+        <DCCReference Include="src\view\view.Pedidos_Itens.pas">
+            <Form>viewPedidos_itens</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="uPEDIDOS.pas">
-            <Form>Pedidos</Form>
+        <DCCReference Include="src\view\view.Principal.pas">
+            <Form>viewPrincipal</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="uPEDIDOS_ITENS.pas">
-            <Form>Pedidos_itens</Form>
+        <DCCReference Include="src\view\view.Produtos.pas">
+            <Form>viewProdutos</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="src\view\view.Pedidos.pas">
+            <Form>viewPedidos</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="src\model\model.Clientes.pas"/>
+        <DCCReference Include="src\DAO\DAO.Clientes.pas"/>
+        <DCCReference Include="src\cotroller\Controller.Clientes.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

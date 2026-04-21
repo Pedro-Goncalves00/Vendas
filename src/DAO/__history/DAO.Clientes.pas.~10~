@@ -1,0 +1,54 @@
+unit DAO.Clientes;
+
+interface
+
+uses
+  FireDAC.Comp.Client, model.Clientes;
+type
+  TClienteDAO = class
+    private
+      FQuery : TFDQuery;
+    public
+      constructor Create(AQuery: TFDQuery);
+      procedure Inserir(Cliente : TClientes);
+      procedure Atulizar(Cliente : TClientes);
+      procedure Excluir(ID : Integer);
+      procedure BuscarPorID(ID : Integer);
+  end;
+
+implementation
+
+{ TClienteDAO }
+
+procedure TClienteDAO.Atulizar(Cliente: TClientes);
+begin
+
+end;
+
+procedure TClienteDAO.BuscarPorID(ID: Integer);
+begin
+
+end;
+
+constructor TClienteDAO.Create(AQuery: TFDQuery);
+begin
+  FQuery :=  AQuery;
+end;
+
+procedure TClienteDAO.Excluir(ID: Integer);
+begin
+
+end;
+
+procedure TClienteDAO.Inserir(Cliente: TClientes);
+begin
+  FQuery.SQL.Text := 'INSERT INTO CLIENTES (NOME, CNPJ_CPF, EMAIL, CIDADE, UF) VALUES (:NOME, :CNPJ_CPF, :EMAIL, :CIDADE, :UF)';
+  FQuery.ParamByName('NOME').AsString := Cliente.NOME;
+  FQuery.ParamByName('CNPJ_CPF').AsString := Cliente.CNPJCPF;
+  FQuery.ParamByName('EMAIL').AsString := Cliente.EMAIL;
+  FQuery.ParamByName('CIDADE').AsString := CLIENTE.CIDADE;
+  FQuery.ParamByName('UF').AsString := Cliente.UF;
+  FQuery.ExecSQL;
+end;
+
+end.
