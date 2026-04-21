@@ -9,3 +9,7 @@
 *.identcache
 *.stat
 *.dsk
+
+# Pastas de build
+Debug/
+__history/
