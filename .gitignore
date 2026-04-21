@@ -11,5 +11,6 @@
 *.dsk
 
 # Pastas de build
+Win32/
 Debug/
 __history/
