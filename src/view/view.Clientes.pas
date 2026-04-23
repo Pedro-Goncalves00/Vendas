@@ -65,7 +65,6 @@ begin
   Cliente := grdClientes.DataSource.DataSet.FieldByName('CODIGO').AsInteger;
   Controller := TClienteController.Create;
   Controller.Excluir(Cliente);
-  //ShowMessage('Cadastro excluído');
   Controller.CarregarClientes;
 end;
 

@@ -59,7 +59,7 @@ end;
 
 procedure TClienteController.Salvar(Cliente: TClientes);
 begin
-
+  FDAO.Inserir(Cliente);
 end;
 
 end.

@@ -19,7 +19,7 @@ object viewCadastroClientes: TviewCadastroClientes
     Width = 45
     Height = 15
     Caption = 'CODIGO'
-    FocusControl = DBEdit1
+    FocusControl = edtCodigo
   end
   object Label2: TLabel
     Left = 64
@@ -27,7 +27,6 @@ object viewCadastroClientes: TviewCadastroClientes
     Width = 35
     Height = 15
     Caption = 'NOME'
-    FocusControl = DBEdit2
   end
   object Label3: TLabel
     Left = 8
@@ -35,7 +34,6 @@ object viewCadastroClientes: TviewCadastroClientes
     Width = 53
     Height = 15
     Caption = 'CNPJ_CPF'
-    FocusControl = edtCPFCNPJ
   end
   object Label4: TLabel
     Left = 8
@@ -43,7 +41,6 @@ object viewCadastroClientes: TviewCadastroClientes
     Width = 34
     Height = 15
     Caption = 'EMAIL'
-    FocusControl = DBEdit4
   end
   object Label5: TLabel
     Left = 8
@@ -51,7 +48,6 @@ object viewCadastroClientes: TviewCadastroClientes
     Width = 41
     Height = 15
     Caption = 'CIDADE'
-    FocusControl = DBEdit5
   end
   object Label6: TLabel
     Left = 8
@@ -59,7 +55,6 @@ object viewCadastroClientes: TviewCadastroClientes
     Width = 14
     Height = 15
     Caption = 'UF'
-    FocusControl = DBEdit6
   end
   object Panel1: TPanel
     Left = 0
@@ -90,9 +85,9 @@ object viewCadastroClientes: TviewCadastroClientes
       OnClick = btnCancelarClick
     end
   end
-  object DBEdit1: TDBEdit
+  object edtCodigo: TDBEdit
     Left = 8
-    Top = 32
+    Top = 35
     Width = 45
     Height = 23
     Color = clBtnFace
@@ -100,50 +95,44 @@ object viewCadastroClientes: TviewCadastroClientes
     ReadOnly = True
     TabOrder = 1
   end
-  object DBEdit2: TDBEdit
-    Left = 64
-    Top = 32
-    Width = 209
+  object edtNome: TEdit
+    Left = 59
+    Top = 35
+    Width = 214
     Height = 23
-    DataField = 'NOME'
     TabOrder = 2
-    OnExit = DBEdit2Exit
+    Text = 'edtNome'
   end
-  object edtCPFCNPJ: TDBEdit
+  object edtCPFCNPJ: TEdit
     Left = 8
-    Top = 83
-    Width = 299
+    Top = 85
+    Width = 265
     Height = 23
-    DataField = 'CNPJ_CPF'
     TabOrder = 3
-    OnExit = edtCPFCNPJExit
+    Text = 'edtCPFCNPJ'
   end
-  object DBEdit4: TDBEdit
+  object edtEmail: TEdit
     Left = 8
-    Top = 128
-    Width = 304
+    Top = 131
+    Width = 265
     Height = 23
-    DataField = 'EMAIL'
     TabOrder = 4
+    Text = 'edtEmail'
   end
-  object DBEdit5: TDBEdit
+  object edtCidade: TEdit
     Left = 8
-    Top = 176
-    Width = 304
+    Top = 179
+    Width = 265
     Height = 23
-    DataField = 'CIDADE'
     TabOrder = 5
+    Text = 'edtCidade'
   end
-  object DBEdit6: TDBEdit
+  object edtUF: TEdit
     Left = 8
-    Top = 232
+    Top = 237
     Width = 34
     Height = 23
-    DataField = 'UF'
     TabOrder = 6
-  end
-  object DataSource1: TDataSource
-    Left = 216
-    Top = 232
+    Text = 'edtUF'
   end
 end
