@@ -24,7 +24,14 @@ implementation
 
 procedure TClienteDAO.Atulizar(Cliente: TClientes);
 begin
-
+  FQuery.SQL.Text := 'UPDATE CLIENTES ' +
+                      'SET NOME = :NOME, CNPJ_CPF = :CNPJ_CPF, EMAIL = :EMAIL, CIDADE = :CIDADE, UF = :UF WHERE CODIGO = :CODIGO';
+  FQuery.ParamByName('NOME').AsString := Cliente.NOME;
+  FQuery.ParamByName('CNPJ_CPF').AsString := Cliente.CNPJCPF;
+  FQuery.ParamByName('EMAIL').AsString := Cliente.EMAIL;
+  FQuery.ParamByName('CIDADE').AsString := Cliente.CIDADE;
+  FQuery.ParamByName('UF').AsString := Cliente.UF;
+  FQuery.ExecSQL;
 end;
 
 procedure TClienteDAO.BuscarPorID(ID: Integer);
@@ -34,7 +41,7 @@ end;
 
 function TClienteDAO.BuscarTodos: TDataSet;
 begin
-  FQuery.SQL.Text := 'SELECT * FROM CLIENTES';
+  FQuery.SQL.Text := 'SELECT * FROM CLIENTES ORDER BY 1';
   FQuery.Open;
   Result := FQuery;
 end;

@@ -36,14 +36,14 @@ object viewClientes: TviewClientes
       TabOrder = 1
       OnClick = bntBuscarClientesClick
     end
-    object BitBtn2: TBitBtn
+    object btnAtualizar: TBitBtn
       Left = 549
       Top = 21
       Width = 75
       Height = 25
       Caption = 'Atualizar'
       TabOrder = 2
-      OnClick = BitBtn2Click
+      OnClick = btnAtualizarClick
     end
   end
   object grdClientes: TDBGrid
@@ -110,7 +110,7 @@ object viewClientes: TviewClientes
       TabOrder = 0
       OnClick = btnCadastrarClick
     end
-    object BitBtn4: TBitBtn
+    object btnEditar: TBitBtn
       Left = 75
       Top = 0
       Width = 75
@@ -118,7 +118,7 @@ object viewClientes: TviewClientes
       Align = alLeft
       Caption = 'Editar'
       TabOrder = 1
-      OnClick = BitBtn4Click
+      OnClick = btnEditarClick
     end
     object btnExcluir: TBitBtn
       Left = 549

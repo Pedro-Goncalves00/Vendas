@@ -92,11 +92,7 @@ end;
 
 procedure TviewCadastroClientes.FormShow(Sender: TObject);
 begin
-//  if not (DataSource1.DataSet.State in [dsInsert, dsEdit]) then
-//    DataSource1.DataSet.Insert;
-//  if DBEdit2.Text = '' then
-//  DBEdit2.Color := clDkGray
-       
+  edtNome.SetFocus;
 end;
 
 end.

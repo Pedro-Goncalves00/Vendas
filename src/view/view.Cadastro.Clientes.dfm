@@ -70,6 +70,7 @@ object viewCadastroClientes: TviewCadastroClientes
       Height = 39
       Align = alLeft
       Caption = 'Salvar'
+      ModalResult = 1
       TabOrder = 0
       OnClick = btnSalvarClick
     end
@@ -101,7 +102,6 @@ object viewCadastroClientes: TviewCadastroClientes
     Width = 214
     Height = 23
     TabOrder = 2
-    Text = 'edtNome'
   end
   object edtCPFCNPJ: TEdit
     Left = 8
@@ -109,7 +109,6 @@ object viewCadastroClientes: TviewCadastroClientes
     Width = 265
     Height = 23
     TabOrder = 3
-    Text = 'edtCPFCNPJ'
   end
   object edtEmail: TEdit
     Left = 8
@@ -117,7 +116,6 @@ object viewCadastroClientes: TviewCadastroClientes
     Width = 265
     Height = 23
     TabOrder = 4
-    Text = 'edtEmail'
   end
   object edtCidade: TEdit
     Left = 8
@@ -125,7 +123,6 @@ object viewCadastroClientes: TviewCadastroClientes
     Width = 265
     Height = 23
     TabOrder = 5
-    Text = 'edtCidade'
   end
   object edtUF: TEdit
     Left = 8
@@ -133,6 +130,5 @@ object viewCadastroClientes: TviewCadastroClientes
     Width = 34
     Height = 23
     TabOrder = 6
-    Text = 'edtUF'
   end
 end

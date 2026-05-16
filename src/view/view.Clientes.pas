@@ -15,14 +15,14 @@ type
     DSClientes: TDataSource;
     edtPesquisaCliente: TEdit;
     bntBuscarClientes: TBitBtn;
-    BitBtn2: TBitBtn;
+    btnAtualizar: TBitBtn;
     Panel2: TPanel;
     btnCadastrar: TBitBtn;
-    BitBtn4: TBitBtn;
+    btnEditar: TBitBtn;
     btnExcluir: TBitBtn;
-    procedure BitBtn2Click(Sender: TObject);
+    procedure btnAtualizarClick(Sender: TObject);
     procedure btnCadastrarClick(Sender: TObject);
-    procedure BitBtn4Click(Sender: TObject);
+    procedure btnEditarClick(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
     procedure bntBuscarClientesClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -42,7 +42,7 @@ uses
 
 {$R *.dfm}
 
-procedure TviewClientes.BitBtn2Click(Sender: TObject);
+procedure TviewClientes.btnAtualizarClick(Sender: TObject);
 var
   Controller : TClienteController;
 begin
@@ -50,7 +50,7 @@ begin
   Controller.CarregarClientes;
 end;
 
-procedure TviewClientes.BitBtn4Click(Sender: TObject);
+procedure TviewClientes.btnEditarClick(Sender: TObject);
 begin
   viewCadastroClientes := TviewCadastroClientes.Create(nil);
   DSClientes.DataSet.Edit;
@@ -62,10 +62,14 @@ var
   Controller : TClienteController;
   Cliente: Integer;
 begin
-  Cliente := grdClientes.DataSource.DataSet.FieldByName('CODIGO').AsInteger;
-  Controller := TClienteController.Create;
-  Controller.Excluir(Cliente);
-  Controller.CarregarClientes;
+  if MessageDlg('Você deseja exluir este arquivo?', mtConfirmation,
+    [mbYes, mbNO], 0) = mrYes then
+    begin
+      Cliente := grdClientes.DataSource.DataSet.FieldByName('CODIGO').AsInteger;
+      Controller := TClienteController.Create;
+      Controller.Excluir(Cliente);
+      Controller.CarregarClientes;
+    end;
 end;
 
 procedure TviewClientes.bntBuscarClientesClick(Sender: TObject);

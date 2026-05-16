@@ -12,10 +12,12 @@ type
     function Controller(ID: Integer): TClientes;
     public
       Constructor Create;
+      destructor Destroy; override;
       procedure Salvar(Cliente: TClientes);
       procedure Excluir(ID : Integer);
       function Buscar(ID: Integer): TClientes;
       procedure CarregarClientes;
+      procedure Atualizar(Cliente : TClientes);
       function GetDataSource : TDataSource;
   end;
 
@@ -26,6 +28,18 @@ implementation
 function TClienteController.Controller(ID: Integer): TClientes;
 begin
 
+end;
+
+procedure TClienteController.Atualizar(Cliente: TClientes);
+var
+  DAO : TClienteDAO;
+begin
+  DAO := TClienteDAO.Create(nil);
+  try
+    DAO.Atulizar(Cliente);
+  finally
+    DAO.Free;
+  end;
 end;
 
 function TClienteController.Buscar(ID: Integer): TClientes;
@@ -45,6 +59,13 @@ begin
   FDataSource.DataSet := Conexao.QryClientes;
 end;
 
+destructor TClienteController.Destroy;
+begin
+  FDAO.Free;
+  FDataSource.Free;
+  inherited;
+end;
+
 procedure TClienteController.Excluir(ID : Integer);
 begin
   FDAO.Excluir(ID);
@@ -59,7 +80,10 @@ end;
 
 procedure TClienteController.Salvar(Cliente: TClientes);
 begin
-  FDAO.Inserir(Cliente);
+  if Cliente.ID = 0 then
+    FDAO.Inserir(Cliente)
+  else
+    FDAO.Atulizar(Cliente)
 end;
 
 end.
