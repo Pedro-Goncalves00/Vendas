@@ -9,7 +9,6 @@ object Conexao: TConexao
       'Protocol=TCPIP'
       'Server=LOCALHOST'
       'Port=3050'
-      'SQLDialect=1'
       'DriverID=FB')
     LoginPrompt = False
     Left = 38
