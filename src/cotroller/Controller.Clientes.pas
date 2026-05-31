@@ -3,7 +3,7 @@ unit Controller.Clientes;
 interface
 
 uses
-  DAO.Clientes, model.Clientes, model.conexao, DATA.DB;
+  DAO.Clientes, model.Clientes, model.conexao, DATA.DB, System.SysUtils;
 type
   TClienteController = class
     private
@@ -44,7 +44,7 @@ end;
 
 function TClienteController.Buscar(ID: Integer): TClientes;
 begin
-
+  ResulT := FDAO.BuscarPorID(ID);
 end;
 
 procedure TClienteController.CarregarClientes;
@@ -80,6 +80,8 @@ end;
 
 procedure TClienteController.Salvar(Cliente: TClientes);
 begin
+  if Cliente.NOME = '' then
+    raise Exception.Create('Nome do Cliente não pode ser vazio');
   if Cliente.ID = 0 then
     FDAO.Inserir(Cliente)
   else

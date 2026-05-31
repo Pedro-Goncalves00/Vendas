@@ -11,6 +11,7 @@ object viewProdutos: TviewProdutos
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poMainFormCenter
+  OnShow = FormShow
   TextHeight = 15
   object Panel1: TPanel
     Left = 0
@@ -20,6 +21,7 @@ object viewProdutos: TviewProdutos
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 0
+    ExplicitWidth = 622
     object editBuscaProdutos: TEdit
       Left = 16
       Top = 18
@@ -36,14 +38,14 @@ object viewProdutos: TviewProdutos
       TabOrder = 1
       OnClick = btnBuscaProdutosClick
     end
-    object BitBtn2: TBitBtn
+    object btnAtualizar: TBitBtn
       Left = 533
       Top = 18
       Width = 75
       Height = 25
       Caption = 'Atualizar'
       TabOrder = 2
-      OnClick = BitBtn2Click
+      OnClick = btnAtualizarClick
     end
   end
   object Panel2: TPanel
@@ -53,6 +55,8 @@ object viewProdutos: TviewProdutos
     Height = 41
     Align = alBottom
     TabOrder = 1
+    ExplicitTop = 392
+    ExplicitWidth = 622
     object btnCadastrar: TBitBtn
       Left = 1
       Top = 1
@@ -83,9 +87,10 @@ object viewProdutos: TviewProdutos
       Caption = 'Excluir'
       TabOrder = 2
       OnClick = btnExcluirClick
+      ExplicitLeft = 546
     end
   end
-  object DBGrid1: TDBGrid
+  object grdProdutos: TDBGrid
     Left = 0
     Top = 49
     Width = 624
@@ -123,7 +128,7 @@ object viewProdutos: TviewProdutos
       end>
   end
   object DSProdutos: TDataSource
-    Left = 480
+    Left = 424
     Top = 216
   end
 end

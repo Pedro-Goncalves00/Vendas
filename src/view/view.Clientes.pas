@@ -6,7 +6,7 @@ uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Vcl.Grids, Vcl.DBGrids,
   Vcl.ExtCtrls, Vcl.StdCtrls, Vcl.Buttons, view.Cadastro.Clientes,
-   Controller.Clientes;
+   Controller.Clientes, Vcl.Menus;
 
 type
   TviewClientes = class(TForm)
@@ -51,10 +51,20 @@ begin
 end;
 
 procedure TviewClientes.btnEditarClick(Sender: TObject);
+var
+  ID : Integer;
+  Tela : TviewCadastroClientes;
 begin
-  viewCadastroClientes := TviewCadastroClientes.Create(nil);
-  DSClientes.DataSet.Edit;
-  viewCadastroClientes.ShowModal;
+  ID := grdClientes.DataSource.DataSet.FieldByName('CODIGO').AsInteger;
+  Tela := TviewCadastroClientes.Create(Self);
+
+  try
+    Tela.IDCliente := ID;
+
+    Tela.ShowModal;
+  finally
+    Tela.Free;
+  end;
 end;
 
 procedure TviewClientes.btnExcluirClick(Sender: TObject);
@@ -76,7 +86,7 @@ procedure TviewClientes.bntBuscarClientesClick(Sender: TObject);
 var
   Pesquisa : string;
 begin
-
+  //
 end;
 
 procedure TviewClientes.btnCadastrarClick(Sender: TObject);
@@ -95,12 +105,12 @@ end;
 procedure TviewClientes.FormShow(Sender: TObject);
 var
   Controller : TClienteController;
+  Texto : integer;
 begin
   Controller := TClienteController.Create;
   Controller.CarregarClientes;
   grdClientes.DataSource := Controller.GetDataSource;
+
 end;
 
 end.
-
-

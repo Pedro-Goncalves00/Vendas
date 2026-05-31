@@ -24,7 +24,10 @@ uses
   view.Pedidos in 'src\view\view.Pedidos.pas' {viewPedidos},
   model.Clientes in 'src\model\model.Clientes.pas',
   DAO.Clientes in 'src\DAO\DAO.Clientes.pas',
-  Controller.Clientes in 'src\cotroller\Controller.Clientes.pas';
+  Controller.Clientes in 'src\cotroller\Controller.Clientes.pas',
+  Controller.Produtos in 'src\cotroller\Controller.Produtos.pas',
+  model.Produtos in 'src\model\model.Produtos.pas',
+  DAO.Produtos in 'src\DAO\DAO.Produtos.pas' {DataModule1: TDataModule};
 
 {$R *.res}
 

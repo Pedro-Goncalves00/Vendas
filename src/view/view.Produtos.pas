@@ -5,25 +5,27 @@ interface
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Data.DB, Vcl.Grids,
-  Vcl.DBGrids, Vcl.StdCtrls, Vcl.Buttons, view.Cadastro.Produtos;
+  Vcl.DBGrids, Vcl.StdCtrls, Vcl.Buttons, view.Cadastro.Produtos,
+  Controller.Produtos;
 
 type
   TviewProdutos = class(TForm)
     Panel1: TPanel;
     editBuscaProdutos: TEdit;
     btnBuscaProdutos: TBitBtn;
-    BitBtn2: TBitBtn;
+    btnAtualizar: TBitBtn;
     DSProdutos: TDataSource;
     Panel2: TPanel;
     btnCadastrar: TBitBtn;
     btnEditar: TBitBtn;
     btnExcluir: TBitBtn;
-    DBGrid1: TDBGrid;
+    grdProdutos: TDBGrid;
     procedure btnCadastrarClick(Sender: TObject);
-    procedure BitBtn2Click(Sender: TObject);
+    procedure btnAtualizarClick(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
     procedure btnEditarClick(Sender: TObject);
     procedure btnBuscaProdutosClick(Sender: TObject);
+    procedure FormShow(Sender: TObject);
   private
     { Private declarations }
   public
@@ -36,20 +38,23 @@ var
 implementation
 
 uses
-  model.conexao;
+  model.conexao, model.Produtos;
 
 {$R *.dfm}
 
-procedure TviewProdutos.BitBtn2Click(Sender: TObject);
+procedure TviewProdutos.btnAtualizarClick(Sender: TObject);
+var
+  Controller: TProdutosController;
 begin
-  DSProdutos.DataSet.Refresh;
+  Controller := TProdutosController.Create;
+  Controller.CarregarProdutos;
 end;
 
 procedure TviewProdutos.btnBuscaProdutosClick(Sender: TObject);
 var
   Pesquisa : string;
 begin
-  
+
 end;
 
 procedure TviewProdutos.btnCadastrarClick(Sender: TObject);
@@ -74,6 +79,16 @@ procedure TviewProdutos.btnExcluirClick(Sender: TObject);
 begin
   DSProdutos.DataSet.Delete;
   ShowMessage('Cadastro Excluído');
+end;
+
+procedure TviewProdutos.FormShow(Sender: TObject);
+var
+  Controller: TProdutosController;
+begin
+  Controller := TProdutosController.Create;
+  Controller.CarregarProdutos;
+  grdProdutos.DataSource := Controller.GetDataSource;
+
 end;
 
 end.

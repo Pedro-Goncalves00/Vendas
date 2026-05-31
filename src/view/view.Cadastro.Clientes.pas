@@ -9,6 +9,7 @@ uses
 
 type
   TviewCadastroClientes = class(TForm)
+    FController : TClienteController;
     Panel1: TPanel;
     Label1: TLabel;
     edtCodigo: TDBEdit;
@@ -27,12 +28,12 @@ type
     procedure btnSalvarClick(Sender: TObject);
     procedure edtCPFCNPJExit(Sender: TObject);
     procedure FormShow(Sender: TObject);
-    procedure btnCancelarClick(Sender: TObject);
     procedure edtNomeExit(Sender: TObject);
+    procedure edtCPFCNPJKeyPress(Sender: TObject; var Key: Char);
   private
-    { Private declarations }
+    FIDCliente : Integer;
   public
-    { Public declarations }
+    property IDCliente : Integer read FIDCliente write FIDCliente;
   end;
 
 var
@@ -44,33 +45,31 @@ implementation
 
 procedure TviewCadastroClientes.btnSalvarClick(Sender: TObject);
 var
-  ClienteController : TClienteController;
-  Cliente : TClientes;
+  ClienteController: TClienteController;
+  Cliente: TClientes;
 begin
   Cliente := TClientes.create;
   try
+    Cliente.ID := StrToIntDef(edtCodigo.Text, 0);
     Cliente.NOME := edtNome.Text;
-    Cliente.CNPJCPF := edtCPFCNPJ.text;
-    Cliente.EMAIL := edtEmail.text;
-    Cliente.CIDADE := edtCidade.text;
-    Cliente.UF := edtUF.text;
+    Cliente.CNPJCPF := edtCPFCNPJ.Text;
+    Cliente.EMAIL := edtEmail.Text;
+    Cliente.CIDADE := edtCidade.Text;
+    Cliente.UF := edtUF.Text;
 
-    ClienteController := TClienteController.Create;
-  try
-    ClienteController.Salvar(Cliente);
+    ClienteController := TClienteController.create;
+    try
+      ClienteController.Salvar(Cliente);
+    except
+      on E: Exception do
+        ShowMessage(E.Message);
+    end;
   finally
     ClienteController.Free;
-  end;
-  finally
     Cliente.Free;
   end;
 end;
 
-
-procedure TviewCadastroClientes.btnCancelarClick(Sender: TObject);
-begin
- // DataSource1.DataSet.Cancel;
-end;
 
 procedure TviewCadastroClientes.edtNomeExit(Sender: TObject);
 begin
@@ -90,8 +89,42 @@ begin
 //   edtCPFCNPJ.Field.EditMask := '000\.000\.000\-00;00;'
 end;
 
-procedure TviewCadastroClientes.FormShow(Sender: TObject);
+procedure TviewCadastroClientes.edtCPFCNPJKeyPress(Sender: TObject;
+  var Key: Char);
 begin
+  if not (key in ['0'.. '9']) then
+  begin
+    key := #0;
+  end;
+end;
+
+procedure TviewCadastroClientes.FormShow(Sender: TObject);
+var
+  Controller : TClienteController;
+  Clientes : TClientes;
+begin
+  if FIDCliente > 0 then
+  begin
+    Controller := TClienteController.Create;
+
+    try
+      Clientes := Controller.Buscar(FIDCliente);
+
+      try
+        edtCodigo.Text := Clientes.ID.ToString;
+        edtNome.Text := Clientes.NOME;
+        edtCPFCNPJ.text := Clientes.CNPJCPF;
+        edtEmail.Text := Clientes.EMAIL;
+        edtCidade.Text := Clientes.CIDADE;
+        edtUF.text := Clientes.UF;
+      finally
+        Clientes.Free;
+      end;
+    finally
+      Controller.Free;
+    end;
+  end;
+
   edtNome.SetFocus;
 end;
 

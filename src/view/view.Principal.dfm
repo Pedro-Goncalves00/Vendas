@@ -1,7 +1,7 @@
 object viewPrincipal: TviewPrincipal
   Left = 0
   Top = 0
-  Caption = 'Principal'
+  Caption = '\'
   ClientHeight = 460
   ClientWidth = 634
   Color = clBtnFace

@@ -3,13 +3,13 @@ object Conexao: TConexao
   Width = 380
   object ConexaoDB: TFDConnection
     Params.Strings = (
-      'Database=C:\Estudo\Vendas\VENDAS.FDB'
       'User_Name=SYSDBA'
       'Password=masterkey'
-      'Protocol=TCPIP'
-      'Server=LOCALHOST'
       'Port=3050'
+      'Database=C:\Estudo\Vendas\VENDAS.FDB'
+      'SQLDialect=1'
       'DriverID=FB')
+    Connected = True
     LoginPrompt = False
     Left = 38
     Top = 19
@@ -65,8 +65,8 @@ object Conexao: TConexao
     Connection = ConexaoDB
     ResourceOptions.AssignedValues = [rvEscapeExpand]
     TableName = 'PRODUTOS'
-    Left = 186
-    Top = 230
+    Left = 148
+    Top = 243
     object tbPRODUTOSCODIGO: TIntegerField
       AutoGenerateValue = arAutoInc
       FieldName = 'CODIGO'
@@ -139,8 +139,8 @@ object Conexao: TConexao
     Connection = ConexaoDB
     ResourceOptions.AssignedValues = [rvEscapeExpand]
     TableName = 'PEDIDOS_ITENS'
-    Left = 160
-    Top = 115
+    Left = 275
+    Top = 128
     object tblPedidosItensCOD_PED: TIntegerField
       FieldName = 'COD_PED'
       Origin = 'COD_PED'
@@ -258,8 +258,8 @@ object Conexao: TConexao
       'INNER JOIN PEDIDOS PED ON ITEM.COD_PED = PED.CODIGO'
       'LEFT JOIN PRODUTOS PROD ON ITEM.COD_PROD = PROD.CODIGO '
       'WHERE CODIGO = :CODIGO')
-    Left = 272
-    Top = 224
+    Left = 291
+    Top = 186
     ParamData = <
       item
         Name = 'CODIGO'
@@ -320,8 +320,8 @@ object Conexao: TConexao
     Connection = ConexaoDB
     SQL.Strings = (
       'SELECT * FROM PRODUTOS')
-    Left = 301
-    Top = 38
+    Left = 83
+    Top = 243
     object QryProdutosCODIGO: TIntegerField
       FieldName = 'CODIGO'
       Origin = 'CODIGO'

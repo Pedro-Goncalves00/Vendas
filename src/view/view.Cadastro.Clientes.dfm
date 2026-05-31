@@ -83,7 +83,6 @@ object viewCadastroClientes: TviewCadastroClientes
       Caption = 'Cancelar'
       ModalResult = 3
       TabOrder = 1
-      OnClick = btnCancelarClick
     end
   end
   object edtCodigo: TDBEdit
@@ -108,7 +107,9 @@ object viewCadastroClientes: TviewCadastroClientes
     Top = 85
     Width = 265
     Height = 23
+    MaxLength = 14
     TabOrder = 3
+    OnKeyPress = edtCPFCNPJKeyPress
   end
   object edtEmail: TEdit
     Left = 8
@@ -129,6 +130,7 @@ object viewCadastroClientes: TviewCadastroClientes
     Top = 237
     Width = 34
     Height = 23
+    MaxLength = 2
     TabOrder = 6
   end
 end
