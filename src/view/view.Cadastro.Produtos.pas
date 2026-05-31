@@ -5,11 +5,13 @@ interface
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB,  Vcl.StdCtrls,
-  Vcl.Mask, Vcl.ExtCtrls, Vcl.DBCtrls, Vcl.Buttons;
+  Vcl.Mask, Vcl.ExtCtrls, Vcl.DBCtrls, Vcl.Buttons, Controller.Produtos,
+  model.Produtos, DAO.Produtos;
 
 type
   TviewCadastroProdutos = class(TForm)
-    DataSource1: TDataSource;
+    dsCadastroProdutos: TDataSource;
+    FController: TProdutosController;
     Label1: TLabel;
     DBEdit1: TDBEdit;
     Label2: TLabel;
@@ -21,10 +23,13 @@ type
     Panel1: TPanel;
     btnSalvar: TBitBtn;
     btnCancelar: TBitBtn;
-    procedure FormShow(Sender: TObject);
     procedure btnSalvarClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    property Controller: TProdutosController read FController;
   private
-    { Private declarations }
+    FDAO : TProdutosDAO;
   public
     { Public declarations }
   end;
@@ -38,14 +43,24 @@ implementation
 
 procedure TviewCadastroProdutos.btnSalvarClick(Sender: TObject);
 begin
-  DataSource1.dataset.insert;
-  viewCadastroProdutos.CloseModal;
+  FController.Salvar;
+end;
+
+procedure TviewCadastroProdutos.FormCreate(Sender: TObject);
+begin
+  FController := TProdutosController.Create;
+  FController.CarregarProdutos;
+  dsCadastroProdutos.DataSet := FController.GetDataSource.DataSet;
+end;
+
+procedure TviewCadastroProdutos.FormDestroy(Sender: TObject);
+begin
+  FController.Free;
 end;
 
 procedure TviewCadastroProdutos.FormShow(Sender: TObject);
 begin
-  if not (DataSource1.DataSet.State in [dsInsert, dsEdit]) then
-    DataSource1.DataSet.Insert;
+  //FController.Novo;
 end;
 
 end.

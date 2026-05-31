@@ -9,7 +9,7 @@ uses
 
 type
   TviewCadastroClientes = class(TForm)
-    FController : TClienteController;
+    //FController : TClienteController;
     Panel1: TPanel;
     Label1: TLabel;
     edtCodigo: TDBEdit;
@@ -49,6 +49,7 @@ var
   Cliente: TClientes;
 begin
   Cliente := TClientes.create;
+  ClienteController := TClienteController.create;
   try
     Cliente.ID := StrToIntDef(edtCodigo.Text, 0);
     Cliente.NOME := edtNome.Text;
@@ -56,8 +57,6 @@ begin
     Cliente.EMAIL := edtEmail.Text;
     Cliente.CIDADE := edtCidade.Text;
     Cliente.UF := edtUF.Text;
-
-    ClienteController := TClienteController.create;
     try
       ClienteController.Salvar(Cliente);
     except

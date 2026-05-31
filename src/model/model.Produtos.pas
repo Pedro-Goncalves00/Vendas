@@ -9,14 +9,14 @@ Type
     FCODIGO: integer;
     FPRECO: currency;
     FESTOQUE: integer;
-    procedure SetCODIGO(const Value: string);
     procedure SetDESCRICAO(const Value: string);
     procedure SetPRECO(const Value: currency);
     procedure SetESTOQUE(const Value: integer);
+    procedure SetCODIGO(const Value: integer);
   protected
     { protected declarations }
   public
-    property CODIGO: integer read FCODIGO;
+    property CODIGO: integer read FCODIGO write SetCODIGO;
     property DESCRICAO: string read FDESCRICAO write SetDESCRICAO;
     property PRECO: currency read FPRECO write SetPRECO;
     property ESTOQUE: integer read FESTOQUE write SetESTOQUE;
@@ -28,9 +28,11 @@ implementation
 
 { TProdutos }
 
-procedure TProdutos.SetCODIGO(const Value: string);
-begin
 
+
+procedure TProdutos.SetCODIGO(const Value: integer);
+begin
+  FCODIGO := Value;
 end;
 
 procedure TProdutos.SetDESCRICAO(const Value: string);

@@ -15,12 +15,13 @@ Type
   public
     Constructor Create;
     Destructor Destroy; Override;
-    procedure Salvar(Produtos: TProdutos);
+    procedure Salvar;
     procedure Excluir(CODIGO: Integer);
-    procedure BusccarCodigo(CODIDO: TProdutos);
+    procedure BusccarCodigo;
     procedure CarregarProdutos;
-    procedure Atualizar(Produtos: TProdutos);
+    procedure Atualizar;
     function GetDataSource: TDataSource;
+    procedure Novo;
   published
     { published declarations }
   end;
@@ -29,12 +30,12 @@ implementation
 
 { TProdutosController }
 
-procedure TProdutosController.Atualizar(Produtos: TProdutos);
+procedure TProdutosController.Atualizar;
 begin
-
+  FDataSource.DataSet.Edit;
 end;
 
-procedure TProdutosController.BusccarCodigo(CODIDO: TProdutos);
+procedure TProdutosController.BusccarCodigo;
 begin
 
 end;
@@ -53,7 +54,8 @@ end;
 
 destructor TProdutosController.Destroy;
 begin
-
+  FDAO.Free;
+  FDataSource.Free;
   inherited;
 end;
 
@@ -67,9 +69,15 @@ begin
   Result := FDataSource;
 end;
 
-procedure TProdutosController.Salvar(Produtos: TProdutos);
+procedure TProdutosController.Novo;
 begin
+  FDataSource.DataSet.Append;
+end;
 
+procedure TProdutosController.Salvar;
+begin
+  if FDataSource.DataSet.State in [dsInsert, dsEdit] then
+  FDataSource.DataSet.Post;
 end;
 
 end.

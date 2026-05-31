@@ -94,7 +94,6 @@ var
   viewCadastroClientes : TviewCadastroClientes;
 begin
   viewCadastroClientes := TviewCadastroClientes.Create(Self);
-  //viewCadastroClientes.DataSource1.DataSet.Insert;
   try
     viewCadastroClientes.ShowModal;
   finally

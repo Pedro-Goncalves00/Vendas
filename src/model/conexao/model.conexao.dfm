@@ -9,6 +9,7 @@ object Conexao: TConexao
       'Database=C:\Estudo\Vendas\VENDAS.FDB'
       'SQLDialect=1'
       'DriverID=FB')
+    Connected = True
     LoginPrompt = False
     Left = 38
     Top = 19
@@ -316,16 +317,18 @@ object Conexao: TConexao
     Top = 26
   end
   object QryProdutos: TFDQuery
+    Active = True
     Connection = ConexaoDB
     SQL.Strings = (
       'SELECT * FROM PRODUTOS')
     Left = 83
     Top = 243
     object QryProdutosCODIGO: TIntegerField
+      AutoGenerateValue = arAutoInc
       FieldName = 'CODIGO'
       Origin = 'CODIGO'
       ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      Required = True
+      ReadOnly = True
     end
     object QryProdutosDESCRICAO: TWideStringField
       FieldName = 'DESCRICAO'

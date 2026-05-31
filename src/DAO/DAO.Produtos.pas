@@ -13,11 +13,13 @@ type
     { protected declarations }
   public
   constructor Create (AQuery : TFDQuery);
-    procedure Inserir (Produtos : TProdutos);
-    procedure Atualizar(Produtos : TProdutos);
+    procedure Inserir;
+    procedure Atualizar;
     procedure Excluir (CODIGO : Integer);
     function BuscarPorCodigo (CODIGO :integer) : TProdutos;
     function BuscarTodos :TDataSet;
+    property Query: TFDQuery read FQuery;
+    procedure Novo;
   published
     { published declarations }
   end;
@@ -26,9 +28,9 @@ implementation
 
 { TProdutosDAO }
 
-procedure TProdutosDAO.Atualizar(Produtos: TProdutos);
+procedure TProdutosDAO.Atualizar;
 begin
-
+  FQuery.Edit;
 end;
 
 function TProdutosDAO.BuscarPorCodigo(CODIGO: integer): TProdutos;
@@ -55,9 +57,15 @@ begin
   FQuery.ExecSQL;
 end;
 
-procedure TProdutosDAO.Inserir(Produtos: TProdutos);
+procedure TProdutosDAO.Inserir;
 begin
+  if FQuery.State in [dsEdit, dsInsert] then
+  FQuery.Post;
+end;
 
+procedure TProdutosDAO.Novo;
+begin
+  FQuery.Append;
 end;
 
 end.

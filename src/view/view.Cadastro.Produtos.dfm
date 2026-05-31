@@ -11,6 +11,8 @@ object viewCadastroProdutos: TviewCadastroProdutos
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poMainFormCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
   OnShow = FormShow
   TextHeight = 15
   object Label1: TLabel
@@ -52,7 +54,7 @@ object viewCadastroProdutos: TviewCadastroProdutos
     Height = 23
     Color = clBtnFace
     DataField = 'CODIGO'
-    DataSource = DataSource1
+    DataSource = dsCadastroProdutos
     ReadOnly = True
     TabOrder = 3
   end
@@ -62,7 +64,7 @@ object viewCadastroProdutos: TviewCadastroProdutos
     Width = 450
     Height = 23
     DataField = 'DESCRICAO'
-    DataSource = DataSource1
+    DataSource = dsCadastroProdutos
     TabOrder = 0
   end
   object DBEdit3: TDBEdit
@@ -71,7 +73,7 @@ object viewCadastroProdutos: TviewCadastroProdutos
     Width = 154
     Height = 23
     DataField = 'PRECO'
-    DataSource = DataSource1
+    DataSource = dsCadastroProdutos
     TabOrder = 1
   end
   object DBEdit4: TDBEdit
@@ -80,7 +82,7 @@ object viewCadastroProdutos: TviewCadastroProdutos
     Width = 154
     Height = 23
     DataField = 'ESTOQUE'
-    DataSource = DataSource1
+    DataSource = dsCadastroProdutos
     TabOrder = 2
   end
   object Panel1: TPanel
@@ -107,11 +109,11 @@ object viewCadastroProdutos: TviewCadastroProdutos
       Height = 39
       Align = alRight
       Caption = 'Cancelar'
-      ModalResult = 3
+      ModalResult = 2
       TabOrder = 1
     end
   end
-  object DataSource1: TDataSource
+  object dsCadastroProdutos: TDataSource
     Left = 408
     Top = 104
   end
