@@ -161,6 +161,12 @@
         <DCCReference Include="src\model\model.Clientes.pas"/>
         <DCCReference Include="src\DAO\DAO.Clientes.pas"/>
         <DCCReference Include="src\cotroller\Controller.Clientes.pas"/>
+        <DCCReference Include="src\cotroller\Controller.Produtos.pas"/>
+        <DCCReference Include="src\model\model.Produtos.pas"/>
+        <DCCReference Include="src\DAO\DAO.Produtos.pas">
+            <Form>DataModule1</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

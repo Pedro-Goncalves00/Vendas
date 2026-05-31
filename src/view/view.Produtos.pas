@@ -6,7 +6,7 @@ uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Data.DB, Vcl.Grids,
   Vcl.DBGrids, Vcl.StdCtrls, Vcl.Buttons, view.Cadastro.Produtos,
-  Controller.Produtos;
+  Controller.Produtos,model.conexao, model.Produtos;
 
 type
   TviewProdutos = class(TForm)
@@ -37,8 +37,7 @@ var
 
 implementation
 
-uses
-  model.conexao, model.Produtos;
+
 
 {$R *.dfm}
 
@@ -76,9 +75,17 @@ begin
 end;
 
 procedure TviewProdutos.btnExcluirClick(Sender: TObject);
+var
+  Controller : TProdutosController;
+  Codigo : integer;
 begin
-  DSProdutos.DataSet.Delete;
-  ShowMessage('Cadastro Excluído');
+  if MessageDlg('Deseja excluir o Produto?', mtConfirmation, [mbYES, mbNO], 0) = mrYes then
+  begin
+  Codigo := grdProdutos.DataSource.DataSet.FieldByName('CODGIO').AsInteger;
+  Controller := TProdutosController.Create;
+  Controller.Excluir(CODIGO);
+  Controller.CarregarProdutos;
+  end;
 end;
 
 procedure TviewProdutos.FormShow(Sender: TObject);

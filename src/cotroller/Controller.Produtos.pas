@@ -41,7 +41,7 @@ end;
 
 procedure TProdutosController.CarregarProdutos;
 begin
-  //FDataSource.DataSet := FDAO.BuscarTodos;
+  FDataSource.DataSet := FDAO.BuscarTodos;
 end;
 
 constructor TProdutosController.Create;
@@ -59,7 +59,7 @@ end;
 
 procedure TProdutosController.Excluir(CODIGO: Integer);
 begin
-
+  FDAO.Excluir(CODIGO);
 end;
 
 function TProdutosController.GetDataSource: TDataSource;

@@ -50,7 +50,9 @@ end;
 
 procedure TProdutosDAO.Excluir(CODIGO: Integer);
 begin
-
+  FQuery.SQL.Text := 'DELETE FROM PRODUTOS WHERE CODIGO = :CODIGO';
+  FQuery.ParamByName('CODIGO').AsInteger := CODIGO;
+  FQuery.ExecSQL;
 end;
 
 procedure TProdutosDAO.Inserir(Produtos: TProdutos);

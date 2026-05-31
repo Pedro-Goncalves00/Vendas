@@ -9,7 +9,6 @@ object Conexao: TConexao
       'Database=C:\Estudo\Vendas\VENDAS.FDB'
       'SQLDialect=1'
       'DriverID=FB')
-    Connected = True
     LoginPrompt = False
     Left = 38
     Top = 19

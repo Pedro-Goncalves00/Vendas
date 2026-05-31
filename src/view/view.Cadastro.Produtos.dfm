@@ -112,7 +112,6 @@ object viewCadastroProdutos: TviewCadastroProdutos
     end
   end
   object DataSource1: TDataSource
-    DataSet = DM.tbPRODUTOS
     Left = 408
     Top = 104
   end
