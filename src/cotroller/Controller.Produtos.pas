@@ -3,7 +3,7 @@ unit Controller.Produtos;
 interface
 
 uses
-  Data.DB, model.Produtos, DAO.Produtos, model.conexao;
+  Data.DB, model.Produtos, DAO.Produtos, model.conexao, System.SysUtils;
 
 Type
   TProdutosController = class
@@ -32,7 +32,7 @@ implementation
 
 procedure TProdutosController.Atualizar;
 begin
-  FDataSource.DataSet.Edit;
+  FDAO.Atualizar;
 end;
 
 procedure TProdutosController.BusccarCodigo;
@@ -47,15 +47,14 @@ end;
 
 constructor TProdutosController.Create;
 begin
-  FDAO := TProdutosDAO.Create(Conexao.QryProdutos);
+  FDAO := TProdutosDAO.Create(conexao.QryProdutos);
   FDataSource := TDataSource.Create(nil);
-  FDataSource.DataSet := Conexao.QryProdutos;
+  FDataSource.DataSet := conexao.QryProdutos;
 end;
 
 destructor TProdutosController.Destroy;
 begin
   FDAO.Free;
-  FDataSource.Free;
   inherited;
 end;
 
@@ -71,13 +70,23 @@ end;
 
 procedure TProdutosController.Novo;
 begin
-  FDataSource.DataSet.Append;
+  FDAO.Novo;
 end;
 
 procedure TProdutosController.Salvar;
+var
+  Produto: TProdutos;
 begin
-  if FDataSource.DataSet.State in [dsInsert, dsEdit] then
-  FDataSource.DataSet.Post;
+  Produto := TProdutos.Create;
+  try
+    if Produto.ESTOQUE <= 0 then
+    begin
+      raise Exception.Create('Quantidade de ESTOQUE não pode ser igual a zero')
+    end;
+    FDAO.Inserir;
+  finally
+    Produto.Free;
+  end;
 end;
 
 end.

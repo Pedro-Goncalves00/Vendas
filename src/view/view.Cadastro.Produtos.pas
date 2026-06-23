@@ -3,15 +3,15 @@ unit view.Cadastro.Produtos;
 interface
 
 uses
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB,  Vcl.StdCtrls,
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants,
+  System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Vcl.StdCtrls,
   Vcl.Mask, Vcl.ExtCtrls, Vcl.DBCtrls, Vcl.Buttons, Controller.Produtos,
   model.Produtos, DAO.Produtos;
 
 type
   TviewCadastroProdutos = class(TForm)
     dsCadastroProdutos: TDataSource;
-    FController: TProdutosController;
     Label1: TLabel;
     DBEdit1: TDBEdit;
     Label2: TLabel;
@@ -19,19 +19,20 @@ type
     Label3: TLabel;
     DBEdit3: TDBEdit;
     Label4: TLabel;
-    DBEdit4: TDBEdit;
+    edtEstoque: TDBEdit;
     Panel1: TPanel;
     btnSalvar: TBitBtn;
     btnCancelar: TBitBtn;
     procedure btnSalvarClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
-    procedure FormShow(Sender: TObject);
-    property Controller: TProdutosController read FController;
+
   private
-    FDAO : TProdutosDAO;
+
+  published
   public
-    { Public declarations }
+  var
+    Controller: TProdutosController;
   end;
 
 var
@@ -43,24 +44,24 @@ implementation
 
 procedure TviewCadastroProdutos.btnSalvarClick(Sender: TObject);
 begin
-  FController.Salvar;
+  try
+    Controller.Salvar;
+  except
+    on E: Exception do
+      ShowMessage(E.Message);
+  end;
+    edtEstoque.SetFocus;
 end;
 
 procedure TviewCadastroProdutos.FormCreate(Sender: TObject);
 begin
-  FController := TProdutosController.Create;
-  FController.CarregarProdutos;
-  dsCadastroProdutos.DataSet := FController.GetDataSource.DataSet;
+  Controller := TProdutosController.Create;
+  dsCadastroProdutos.DataSet := Controller.GetDataSource.DataSet;
 end;
 
 procedure TviewCadastroProdutos.FormDestroy(Sender: TObject);
 begin
-  FController.Free;
-end;
-
-procedure TviewCadastroProdutos.FormShow(Sender: TObject);
-begin
-  //FController.Novo;
+  Controller.Free;
 end;
 
 end.

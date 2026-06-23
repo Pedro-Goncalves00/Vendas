@@ -13,7 +13,6 @@ object viewCadastroProdutos: TviewCadastroProdutos
   Position = poMainFormCenter
   OnCreate = FormCreate
   OnDestroy = FormDestroy
-  OnShow = FormShow
   TextHeight = 15
   object Label1: TLabel
     Left = 8
@@ -45,7 +44,7 @@ object viewCadastroProdutos: TviewCadastroProdutos
     Width = 50
     Height = 15
     Caption = 'ESTOQUE'
-    FocusControl = DBEdit4
+    FocusControl = edtEstoque
   end
   object DBEdit1: TDBEdit
     Left = 8
@@ -76,7 +75,7 @@ object viewCadastroProdutos: TviewCadastroProdutos
     DataSource = dsCadastroProdutos
     TabOrder = 1
   end
-  object DBEdit4: TDBEdit
+  object edtEstoque: TDBEdit
     Left = 192
     Top = 85
     Width = 154

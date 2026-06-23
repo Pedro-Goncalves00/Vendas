@@ -109,7 +109,7 @@ object viewProdutos: TviewProdutos
       item
         Expanded = False
         FieldName = 'DESCRICAO'
-        Width = 500
+        Width = 300
         Visible = True
       end
       item

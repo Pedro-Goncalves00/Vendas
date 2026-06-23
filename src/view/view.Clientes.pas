@@ -72,7 +72,7 @@ var
   Controller : TClienteController;
   Cliente: Integer;
 begin
-  if MessageDlg('Você deseja exluir este arquivo?', mtConfirmation,
+  if MessageDlg('Você deseja exluir este Cadastro?', mtConfirmation,
     [mbYes, mbNO], 0) = mrYes then
     begin
       Cliente := grdClientes.DataSource.DataSet.FieldByName('CODIGO').AsInteger;

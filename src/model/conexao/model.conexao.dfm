@@ -1,6 +1,6 @@
 object Conexao: TConexao
-  Height = 316
-  Width = 380
+  Height = 384
+  Width = 461
   object ConexaoDB: TFDConnection
     Params.Strings = (
       'User_Name=SYSDBA'
@@ -317,11 +317,10 @@ object Conexao: TConexao
     Top = 26
   end
   object QryProdutos: TFDQuery
-    Active = True
     Connection = ConexaoDB
     SQL.Strings = (
-      'SELECT * FROM PRODUTOS')
-    Left = 83
+      'SELECT CODIGO, DESCRICAO, PRECO, ESTOQUE FROM PRODUTOS')
+    Left = 43
     Top = 243
     object QryProdutosCODIGO: TIntegerField
       AutoGenerateValue = arAutoInc
