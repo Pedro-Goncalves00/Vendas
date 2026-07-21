@@ -167,6 +167,13 @@
             <Form>DataModule1</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
+        <DCCReference Include="src\DAO\DAO.Pedidos.pas">
+            <Form>DaoPedidos</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="src\model\model.Pedidos.pas"/>
+        <DCCReference Include="src\cotroller\Controller.Pedidos.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

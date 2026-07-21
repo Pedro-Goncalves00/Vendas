@@ -192,16 +192,7 @@ object viewPedidos_itens: TviewPedidos_itens
       OnClick = BitBtn3Click
     end
   end
-  object DBNavigator1: TDBNavigator
-    Left = 48
-    Top = 288
-    Width = 240
-    Height = 25
-    DataSource = DSItens
-    TabOrder = 8
-  end
   object DataSource1: TDataSource
-    DataSet = DM.tblPedidos
     Left = 512
     Top = 127
   end
@@ -211,11 +202,9 @@ object viewPedidos_itens: TviewPedidos_itens
     Top = 223
   end
   object FDTable1: TFDTable
-    Active = True
     IndexFieldNames = 'COD_PED'
     MasterSource = viewPedidos.DSPedidos
     MasterFields = 'CODIGO;COD_CLI'
-    Connection = DM.FDConnection1
     ResourceOptions.AssignedValues = [rvEscapeExpand]
     UpdateOptions.KeyFields = 'CODIGO'
     TableName = 'PEDIDOS_ITENS'
@@ -253,11 +242,9 @@ object viewPedidos_itens: TviewPedidos_itens
     end
   end
   object FDTable2: TFDTable
-    Active = True
     IndexFieldNames = 'CODIGO;COD_CLI'
     MasterSource = DSItens
     MasterFields = 'COD_PED'
-    Connection = DM.FDConnection1
     ResourceOptions.AssignedValues = [rvEscapeExpand]
     TableName = 'PEDIDOS'
     Left = 504

@@ -84,9 +84,13 @@ end;
 
 procedure TviewClientes.bntBuscarClientesClick(Sender: TObject);
 var
-  Pesquisa : string;
+  Pesquisa: string;
+  Controller: TClienteController;
+  Codigo: Integer;
 begin
-  //
+  Codigo := grdClientes.DataSource.DataSet.FieldByName('CODIGO').AsInteger;
+  Controller := TClienteController.Create;
+  Controller.Buscar(Codigo);
 end;
 
 procedure TviewClientes.btnCadastrarClick(Sender: TObject);

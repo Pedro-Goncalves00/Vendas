@@ -181,6 +181,7 @@ object Conexao: TConexao
     end
   end
   object QryPedidos: TFDQuery
+    Active = True
     IndexFieldNames = 'COD_CLI'
     Connection = ConexaoDB
     SQL.Strings = (
@@ -236,10 +237,9 @@ object Conexao: TConexao
       ReadOnly = True
       Size = 2
     end
-    object QryPedidosTOTAL: TIntegerField
+    object QryPedidosTOTAL: TSingleField
       FieldName = 'TOTAL'
       Origin = 'TOTAL'
-      DisplayFormat = ',0.00'
     end
   end
   object QryPedidos_itens: TFDQuery

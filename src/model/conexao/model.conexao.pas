@@ -31,7 +31,6 @@ type
     QryPedidosNOME: TWideStringField;
     QryPedidosCIDADE: TWideStringField;
     QryPedidosUF: TWideStringField;
-    QryPedidosTOTAL: TIntegerField;
     QryPedidos_itens: TFDQuery;
     QryPedidosCOD_CLI: TIntegerField;
     QryClientesCODIGO: TIntegerField;
@@ -62,6 +61,7 @@ type
     QryProdutosDESCRICAO: TWideStringField;
     QryProdutosPRECO: TSingleField;
     QryProdutosESTOQUE: TIntegerField;
+    QryPedidosTOTAL: TSingleField;
   private
     { Private declarations }
   public

@@ -21,7 +21,6 @@ object viewPedidos: TviewPedidos
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 0
-    ExplicitWidth = 703
     object Edit1: TEdit
       Left = 24
       Top = 18
@@ -54,8 +53,6 @@ object viewPedidos: TviewPedidos
     Height = 60
     Align = alBottom
     TabOrder = 1
-    ExplicitTop = 368
-    ExplicitWidth = 703
     object btnNovo: TBitBtn
       Left = 1
       Top = 1
@@ -85,10 +82,9 @@ object viewPedidos: TviewPedidos
       Caption = 'Excluir'
       TabOrder = 2
       OnClick = btnDeletarClick
-      ExplicitLeft = 627
     end
   end
-  object DBGrid1: TDBGrid
+  object grdPedidos: TDBGrid
     Left = 0
     Top = 57
     Width = 705
@@ -141,7 +137,6 @@ object viewPedidos: TviewPedidos
       end>
   end
   object DSPedidos: TDataSource
-    DataSet = DM.tblPedidos
     Left = 496
     Top = 232
   end

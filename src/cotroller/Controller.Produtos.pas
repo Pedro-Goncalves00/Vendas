@@ -79,10 +79,6 @@ var
 begin
   Produto := TProdutos.Create;
   try
-    if Produto.ESTOQUE <= 0 then
-    begin
-      raise Exception.Create('Quantidade de ESTOQUE não pode ser igual a zero')
-    end;
     FDAO.Inserir;
   finally
     Produto.Free;

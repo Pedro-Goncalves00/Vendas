@@ -41,8 +41,6 @@ end;
 function TProdutosDAO.BuscarTodos: TDataSet;
 begin
   FQuery.SQL.Text := 'SELECT CODIGO, DESCRICAO, PRECO, ESTOQUE FROM PRODUTOS WHERE 1=1';
-  FQuery.FieldByName('DESCRICAO').DisplayWidth := 8;
-//  TNumericField(FQuery.FieldByName('PRECO')).DisplayFormat := 'R$ ,0.00 ';
   FQuery.Open;
   Result := FQuery;
 end;

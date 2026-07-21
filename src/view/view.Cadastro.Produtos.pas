@@ -25,7 +25,6 @@ type
     btnCancelar: TBitBtn;
     procedure btnSalvarClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
 
   private
 
@@ -46,9 +45,8 @@ procedure TviewCadastroProdutos.btnSalvarClick(Sender: TObject);
 begin
   try
     Controller.Salvar;
-  except
-    on E: Exception do
-      ShowMessage(E.Message);
+  finally
+    Controller.Free;
   end;
     edtEstoque.SetFocus;
 end;
@@ -57,11 +55,6 @@ procedure TviewCadastroProdutos.FormCreate(Sender: TObject);
 begin
   Controller := TProdutosController.Create;
   dsCadastroProdutos.DataSet := Controller.GetDataSource.DataSet;
-end;
-
-procedure TviewCadastroProdutos.FormDestroy(Sender: TObject);
-begin
-  Controller.Free;
 end;
 
 end.

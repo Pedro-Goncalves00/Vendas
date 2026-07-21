@@ -57,7 +57,7 @@ procedure TviewPrincipal.btnPedidosClick(Sender: TObject);
 var
   viewPedidos : TviewPedidos;
 begin
-  viewPedidos := TviewPedidos.Create(nil);
+  viewPedidos := TviewPedidos.Create(self);
   try
    viewPedidos.ShowModal;
   finally

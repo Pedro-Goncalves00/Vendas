@@ -12,7 +12,6 @@ object viewCadastroProdutos: TviewCadastroProdutos
   Font.Style = []
   Position = poMainFormCenter
   OnCreate = FormCreate
-  OnDestroy = FormDestroy
   TextHeight = 15
   object Label1: TLabel
     Left = 8

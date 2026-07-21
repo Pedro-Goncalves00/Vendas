@@ -14,7 +14,7 @@ type
   TviewPedidos = class(TForm)
     Panel1: TPanel;
     Panel2: TPanel;
-    DBGrid1: TDBGrid;
+    grdPedidos: TDBGrid;
     Edit1: TEdit;
     BitBtn1: TBitBtn;
     BitBtn2: TBitBtn;
@@ -38,6 +38,9 @@ var
 
 implementation
 
+uses
+  Controller.Pedidos;
+
 {$R *.dfm}
 
 
@@ -48,14 +51,14 @@ end;
 
 procedure TviewPedidos.btnNovoClick(Sender: TObject);
 begin
-//  viewPedidos_Itens := TviewPedidos_itens.Create(self);
-//  try
+  viewPedidos_Itens := TviewPedidos_itens.Create(self);
+  try
 //  viewPedidos.DataSource1.DataSet.Insert;
 //  viewPedidos.DSItens.DataSet.Insert;
-//  viewPedidos.ShowModal;
-//  finally
-//    viewPedidos.free;
-//  end;
+  viewPedidos.ShowModal;
+  finally
+    viewPedidos.free;
+  end;
 end;
 
 procedure TviewPedidos.btnEditarClick(Sender: TObject);
@@ -80,8 +83,12 @@ begin
 end;
 
 procedure TviewPedidos.FormShow(Sender: TObject);
+var
+  Controller : TPedidosController;
 begin
-  DSPedidos.DataSet.Open;
+  Controller := TPedidosController.Create;
+  Controller.CarregarPedidos;
+  grdPedidos.DataSource := Controller.GetDataSource;
 end;
 
 end.

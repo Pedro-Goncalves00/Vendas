@@ -36,7 +36,6 @@ type
     FDTable2COD_CLI: TIntegerField;
     FDTable2DATA: TSQLTimeStampField;
     FDTable2TOTAL: TIntegerField;
-    DBNavigator1: TDBNavigator;
     BitBtn3: TBitBtn;
     FDTable1COD_PED: TIntegerField;
     FDTable1CODIGO: TIntegerField;

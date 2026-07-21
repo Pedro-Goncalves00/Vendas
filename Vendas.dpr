@@ -27,7 +27,10 @@ uses
   Controller.Clientes in 'src\cotroller\Controller.Clientes.pas',
   Controller.Produtos in 'src\cotroller\Controller.Produtos.pas',
   model.Produtos in 'src\model\model.Produtos.pas',
-  DAO.Produtos in 'src\DAO\DAO.Produtos.pas' {DataModule1: TDataModule};
+  DAO.Produtos in 'src\DAO\DAO.Produtos.pas' {DataModule1: TDataModule},
+  DAO.Pedidos in 'src\DAO\DAO.Pedidos.pas' {DaoPedidos: TDataModule},
+  model.Pedidos in 'src\model\model.Pedidos.pas',
+  Controller.Pedidos in 'src\cotroller\Controller.Pedidos.pas';
 
 {$R *.res}
 
@@ -36,5 +39,6 @@ begin
   Application.MainFormOnTaskbar := True;
   Application.CreateForm(TviewPrincipal, viewPrincipal);
   Application.CreateForm(TConexao, Conexao);
+  Application.CreateForm(TDaoPedidos, DaoPedidos);
   Application.Run;
 end.
